@@ -2275,6 +2275,8 @@ def detect_wyckoff(df, liquidity_events, structure_events):
         "reason": (
             f"Range de {candidate['window']} candles; "
             f"amplitude de {candidate['width_atr']:.2f} ATR; "
+            f"testes nos limites: {candidate['top_touches']} no topo "
+            f"e {candidate['bottom_touches']} no fundo; "
             f"volume válido; sequência identificada: {kind}."
         )
     })
