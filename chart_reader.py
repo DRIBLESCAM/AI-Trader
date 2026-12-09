@@ -1865,6 +1865,7 @@ def detect_wyckoff(df, liquidity_events, structure_events):
             "test_index": test_index,
             "sos_index": sos_index,
             "lps_index": lps_index,
+            "phase_e_index": phase_e_index,
             "climax_volume": volume_ratio,
             "st_volume": st_volume
         }
@@ -2012,6 +2013,7 @@ def detect_wyckoff(df, liquidity_events, structure_events):
             "test_index": test_index,
             "sow_index": sow_index,
             "lpsy_index": lpsy_index,
+            "phase_e_index": phase_e_index,
             "climax_volume": volume_ratio,
             "st_volume": st_volume
         }
