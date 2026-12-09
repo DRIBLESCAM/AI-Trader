@@ -1845,14 +1845,13 @@ def detect_wyckoff(df, liquidity_events, structure_events):
 
         phase_e_index = None
 
-        # A fase E só começa depois do LPS quando há saída efetiva
-        # da região de equilíbrio e continuidade em candle seguinte.
+        # A fase E só começa após o LPS quando o preço rompe
+        # o limite superior do range e confirma continuidade.
         if lps_index is not None and sos_index is not None:
-            sos_high = data.loc[sos_index, "high"]
             for i in range(lps_index + 1, end):
                 if (
-                    data.loc[i, "close"] > sos_high
-                    and data.loc[i + 1, "close"] > sos_high
+                    data.loc[i, "close"] > range_high
+                    and data.loc[i + 1, "close"] > range_high
                 ):
                     phase_e_index = i + 1
                     break
@@ -1993,14 +1992,13 @@ def detect_wyckoff(df, liquidity_events, structure_events):
 
         phase_e_index = None
 
-        # Espelho baixista: após o LPSY, exige rompimento da mínima
-        # do SOW e continuidade em candle seguinte para validar E.
+        # A fase E só começa após o LPSY quando o preço rompe
+        # o limite inferior do range e confirma continuidade.
         if lpsy_index is not None and sow_index is not None:
-            sow_low = data.loc[sow_index, "low"]
             for i in range(lpsy_index + 1, end):
                 if (
-                    data.loc[i, "close"] < sow_low
-                    and data.loc[i + 1, "close"] < sow_low
+                    data.loc[i, "close"] < range_low
+                    and data.loc[i + 1, "close"] < range_low
                 ):
                     phase_e_index = i + 1
                     break
