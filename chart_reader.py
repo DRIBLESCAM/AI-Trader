@@ -1612,6 +1612,45 @@ def detect_wyckoff(df, liquidity_events, structure_events):
         if close_span > range_width * 0.95:
             continue
 
+        # Um range precisa demonstrar rejeições repetidas nos dois lados.
+        # A tolerância usa ATR para se adaptar à volatilidade do ativo.
+        touch_tolerance = median_atr * 0.75
+        top_touch_indices = [
+            start + offset
+            for offset, row in enumerate(section.itertuples())
+            if row.high >= range_high - touch_tolerance
+        ]
+        bottom_touch_indices = [
+            start + offset
+            for offset, row in enumerate(section.itertuples())
+            if row.low <= range_low + touch_tolerance
+        ]
+
+        def count_separated_touches(indices, min_gap=3):
+            separated = []
+
+            for touch_index in indices:
+                if (
+                    not separated
+                    or touch_index - separated[-1] >= min_gap
+                ):
+                    separated.append(touch_index)
+
+            return len(separated)
+
+        top_touches = count_separated_touches(top_touch_indices)
+        bottom_touches = count_separated_touches(bottom_touch_indices)
+
+        # Exige pelo menos duas rejeições separadas em cada limite.
+        if top_touches < 2 or bottom_touches < 2:
+            continue
+
+        touch_score = (
+            min(top_touches, bottom_touches) * 3
+            + top_touches
+            + bottom_touches
+        )
+
         candidates.append({
             "start_index": start,
             "end_index": current_index,
@@ -1620,19 +1659,25 @@ def detect_wyckoff(df, liquidity_events, structure_events):
             "range_width": range_width,
             "median_atr": median_atr,
             "width_atr": width_atr,
-            "window": window
+            "window": window,
+            "top_touches": top_touches,
+            "bottom_touches": bottom_touches,
+            "touch_score": touch_score
         })
 
     if not candidates:
         result["reason"] = (
-            "Não foi encontrada consolidação recente com duração "
-            "e amplitude compatíveis com um range Wyckoff."
+            "Não foi encontrada consolidação recente com duração, "
+            "amplitude e pelo menos dois testes separados em cada "
+            "limite do range Wyckoff."
         )
         return result
 
-    # O primeiro candidato é o maior range recente que passou
-    # pelos critérios de amplitude e duração.
-    candidate = candidates[0]
+    # Prioriza ranges com testes equilibrados; duração desempata.
+    candidate = max(
+        candidates,
+        key=lambda item: (item["touch_score"], item["window"])
+    )
 
     start = candidate["start_index"]
     end = candidate["end_index"]
