@@ -1612,36 +1612,65 @@ def detect_wyckoff(df, liquidity_events, structure_events):
         if close_span > range_width * 0.95:
             continue
 
-        # Um range precisa demonstrar rejeições repetidas nos dois lados.
-        # A tolerância usa ATR para se adaptar à volatilidade do ativo.
-        touch_tolerance = median_atr * 0.75
-        top_touch_indices = [
-            start + offset
-            for offset, row in enumerate(section.itertuples())
-            if row.high >= range_high - touch_tolerance
-        ]
-        bottom_touch_indices = [
-            start + offset
-            for offset, row in enumerate(section.itertuples())
-            if row.low <= range_low + touch_tolerance
-        ]
+        # Um range precisa demonstrar rejeições reais nos dois lados.
+        # Um pivô só conta quando o preço se afasta do limite após testá-lo.
+        rejection_tolerance = median_atr * 0.75
+        minimum_rejection = median_atr * 0.50
+        rejection_lookahead = 3
 
-        def count_separated_touches(indices, min_gap=3):
+        local_section = section.reset_index(drop=True)
+        local_swings = identify_swings(local_section, window=2)
+
+        top_rejection_indices = []
+        bottom_rejection_indices = []
+
+        for swing in local_swings:
+            pivot_index = swing["index"]
+            reaction_end = min(
+                len(local_section),
+                pivot_index + rejection_lookahead + 1
+            )
+            reaction = local_section.iloc[pivot_index + 1:reaction_end]
+
+            if reaction.empty:
+                continue
+
+            if (
+                swing["type"] == "HIGH"
+                and swing["price"] >= range_high - rejection_tolerance
+            ):
+                downward_reaction = (
+                    swing["price"] - reaction["low"].min()
+                )
+                if downward_reaction >= minimum_rejection:
+                    top_rejection_indices.append(start + pivot_index)
+
+            elif (
+                swing["type"] == "LOW"
+                and swing["price"] <= range_low + rejection_tolerance
+            ):
+                upward_reaction = (
+                    reaction["high"].max() - swing["price"]
+                )
+                if upward_reaction >= minimum_rejection:
+                    bottom_rejection_indices.append(start + pivot_index)
+
+        def count_separated_rejections(indices, min_gap=3):
             separated = []
 
-            for touch_index in indices:
+            for rejection_index in indices:
                 if (
                     not separated
-                    or touch_index - separated[-1] >= min_gap
+                    or rejection_index - separated[-1] >= min_gap
                 ):
-                    separated.append(touch_index)
+                    separated.append(rejection_index)
 
             return len(separated)
 
-        top_touches = count_separated_touches(top_touch_indices)
-        bottom_touches = count_separated_touches(bottom_touch_indices)
+        top_touches = count_separated_rejections(top_rejection_indices)
+        bottom_touches = count_separated_rejections(bottom_rejection_indices)
 
-        # Exige pelo menos duas rejeições separadas em cada limite.
+        # Exige pelo menos duas rejeições confirmadas em cada limite.
         if top_touches < 2 or bottom_touches < 2:
             continue
 
@@ -2275,7 +2304,7 @@ def detect_wyckoff(df, liquidity_events, structure_events):
         "reason": (
             f"Range de {candidate['window']} candles; "
             f"amplitude de {candidate['width_atr']:.2f} ATR; "
-            f"testes nos limites: {candidate['top_touches']} no topo "
+            f"rejeições confirmadas: {candidate['top_touches']} no topo "
             f"e {candidate['bottom_touches']} no fundo; "
             f"volume válido; sequência identificada: {kind}."
         )
