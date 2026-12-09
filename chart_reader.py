@@ -1843,6 +1843,20 @@ def detect_wyckoff(df, liquidity_events, structure_events):
                     lps_index = i
                     break
 
+        phase_e_index = None
+
+        # A fase E só começa depois do LPS quando há saída efetiva
+        # da região de equilíbrio e continuidade em candle seguinte.
+        if lps_index is not None and sos_index is not None:
+            sos_high = data.loc[sos_index, "high"]
+            for i in range(lps_index + 1, end):
+                if (
+                    data.loc[i, "close"] > sos_high
+                    and data.loc[i + 1, "close"] > sos_high
+                ):
+                    phase_e_index = i + 1
+                    break
+
         accumulation = {
             "sc_index": sc_index,
             "ar_index": ar_index,
@@ -1976,6 +1990,20 @@ def detect_wyckoff(df, liquidity_events, structure_events):
                     lpsy_index = i
                     break
 
+        phase_e_index = None
+
+        # Espelho baixista: após o LPSY, exige rompimento da mínima
+        # do SOW e continuidade em candle seguinte para validar E.
+        if lpsy_index is not None and sow_index is not None:
+            sow_low = data.loc[sow_index, "low"]
+            for i in range(lpsy_index + 1, end):
+                if (
+                    data.loc[i, "close"] < sow_low
+                    and data.loc[i + 1, "close"] < sow_low
+                ):
+                    phase_e_index = i + 1
+                    break
+
         distribution = {
             "bc_index": bc_index,
             "ar_index": ar_index,
@@ -2084,9 +2112,16 @@ def detect_wyckoff(df, liquidity_events, structure_events):
             )
 
         if chosen["sos_index"] is not None:
-            phase = "E" if chosen["lps_index"] is not None else "D"
-            status = "ACUMULAÇÃO CONFIRMADA"
-            confidence = min(95, 60 + accumulation_score * 4)
+            phase = "E" if chosen["phase_e_index"] is not None else "D"
+            status = (
+                "MARKUP CONFIRMADO"
+                if phase == "E"
+                else "ACUMULAÇÃO CONFIRMADA"
+            )
+            confidence = min(
+                95,
+                60 + accumulation_score * 4 + (5 if phase == "E" else 0)
+            )
         elif chosen["spring_index"] is not None:
             phase = "C"
             status = "ACUMULAÇÃO EM DESENVOLVIMENTO"
@@ -2141,9 +2176,16 @@ def detect_wyckoff(df, liquidity_events, structure_events):
             )
 
         if chosen["sow_index"] is not None:
-            phase = "E" if chosen["lpsy_index"] is not None else "D"
-            status = "DISTRIBUIÇÃO CONFIRMADA"
-            confidence = min(95, 60 + distribution_score * 4)
+            phase = "E" if chosen["phase_e_index"] is not None else "D"
+            status = (
+                "MARKDOWN CONFIRMADO"
+                if phase == "E"
+                else "DISTRIBUIÇÃO CONFIRMADA"
+            )
+            confidence = min(
+                95,
+                60 + distribution_score * 4 + (5 if phase == "E" else 0)
+            )
         elif chosen["ut_index"] is not None:
             phase = "C"
             status = "DISTRIBUIÇÃO EM DESENVOLVIMENTO"
