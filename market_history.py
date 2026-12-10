@@ -1,0 +1,248 @@
+
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pandas as pd
+from pybit.unified_trading import HTTP
+
+
+# ==========================================
+# CONFIGURAÇÕES
+# ==========================================
+
+SYMBOLS = ["BTCUSDT", "ETHUSDT", "SOLUSDT"]
+
+TIMEFRAMES = {
+    "1D": "D",
+    "4H": "240",
+    "1H": "60",
+    "30m": "30",
+    "15m": "15",
+    "5m": "5",
+    "1m": "1",
+}
+
+HISTORY_DAYS = 180
+LIMIT = 1000
+REQUEST_DELAY = 0.15
+
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data" / "market_history"
+
+session = HTTP(testnet=False)
+
+
+# ==========================================
+# COLETA DE CANDLES
+# ==========================================
+
+def get_historical_candles(symbol, interval):
+    end_time = datetime.now(timezone.utc)
+    start_time = end_time - timedelta(days=HISTORY_DAYS)
+
+    start_ms = int(start_time.timestamp() * 1000)
+    end_ms = int(end_time.timestamp() * 1000)
+
+    all_candles = []
+    cursor = end_ms
+
+    while cursor > start_ms:
+
+        response = session.get_kline(
+            category="spot",
+            symbol=symbol,
+            interval=interval,
+            end=cursor,
+            limit=LIMIT
+        )
+
+        candles = response["result"]["list"]
+
+        if not candles:
+            break
+
+        all_candles.extend(candles)
+
+        oldest_timestamp = min(
+            int(candle[0]) for candle in candles
+        )
+
+        if oldest_timestamp >= cursor:
+            break
+
+        cursor = oldest_timestamp - 1
+
+        if oldest_timestamp <= start_ms:
+            break
+
+        time.sleep(REQUEST_DELAY)
+
+    records = []
+
+    for candle in all_candles:
+
+        timestamp = int(candle[0])
+
+        if not start_ms <= timestamp < end_ms:
+            continue
+
+        records.append({
+            "timestamp": pd.to_datetime(
+                timestamp, unit="ms", utc=True
+            ),
+            "open": float(candle[1]),
+            "high": float(candle[2]),
+            "low": float(candle[3]),
+            "close": float(candle[4]),
+            "volume": float(candle[5]),
+            "turnover": float(candle[6])
+        })
+
+    df = pd.DataFrame(records)
+
+    if df.empty:
+        return df
+
+    df = (
+        df.drop_duplicates(subset="timestamp")
+        .sort_values("timestamp")
+        .set_index("timestamp")
+    )
+
+    return df
+
+
+# ==========================================
+# CONSTRUÇÃO DO TIMEFRAME DE 2 MINUTOS
+# ==========================================
+
+def build_2m_candles(df_1m):
+
+    if df_1m.empty:
+        return df_1m.copy()
+
+    df_2m = df_1m.resample(
+        "2min",
+        origin="epoch",
+        label="left",
+        closed="left"
+    ).agg({
+        "open": "first",
+        "high": "max",
+        "low": "min",
+        "close": "last",
+        "volume": "sum",
+        "turnover": "sum"
+    })
+
+    # Só aceita candles completos com dois candles de 1 minuto.
+    counts = df_1m["close"].resample(
+        "2min",
+        origin="epoch",
+        label="left",
+        closed="left"
+    ).count()
+
+    df_2m = df_2m[counts == 2].dropna()
+
+    return df_2m
+
+
+# ==========================================
+# SALVAMENTO DOS DADOS
+# ==========================================
+
+def save_candles(symbol, timeframe, df):
+
+    folder = DATA_DIR / symbol
+    folder.mkdir(parents=True, exist_ok=True)
+
+    file_path = folder / f"{timeframe}.csv"
+
+    df.to_csv(file_path)
+
+    print(
+        f"{symbol} | {timeframe}: "
+        f"{len(df)} candles salvos."
+    )
+
+
+# ==========================================
+# EXECUÇÃO
+# ==========================================
+
+def main():
+
+    print("=" * 60)
+    print("       AI-TRADER | HISTÓRICO DE MERCADO")
+    print("=" * 60)
+
+    print(f"\nAtivos: {', '.join(SYMBOLS)}")
+    print(f"Histórico: {HISTORY_DAYS} dias")
+    print("Timeframes: Diário até 1 minuto\n")
+
+    try:
+
+        for symbol in SYMBOLS:
+
+            print(f"\n{'=' * 45}")
+            print(f"COLETANDO {symbol}")
+            print(f"{'=' * 45}")
+
+            collected = {}
+
+            for timeframe, interval in TIMEFRAMES.items():
+
+                print(f"\nBuscando candles de {timeframe}...")
+
+                df = get_historical_candles(
+                    symbol,
+                    interval
+                )
+
+                if df.empty:
+                    print(
+                        f"Nenhum candle encontrado: "
+                        f"{symbol} {timeframe}"
+                    )
+                    continue
+
+                collected[timeframe] = df
+
+                save_candles(
+                    symbol,
+                    timeframe,
+                    df
+                )
+
+            # O timeframe de 2 minutos é construído
+            # a partir dos candles de 1 minuto.
+
+            if "1m" in collected:
+
+                print("\nConstruindo candles de 2 minutos...")
+
+                df_2m = build_2m_candles(
+                    collected["1m"]
+                )
+
+                if not df_2m.empty:
+                    save_candles(
+                        symbol,
+                        "2m",
+                        df_2m
+                    )
+
+        print("\n" + "=" * 60)
+        print("COLETA DE HISTÓRICO CONCLUÍDA!")
+        print("=" * 60)
+
+    except Exception as error:
+
+        print("\nERRO NA COLETA DE DADOS:")
+        print(error)
+
+
+if __name__ == "__main__":
+    main()
