@@ -876,3 +876,12 @@ class Agent:
         self.practice_history.append(practice)
 
         return practice
+
+
+if __name__ == "__main__":
+
+    agent = Agent("Teste")
+
+    print("\nAI-Trader - teste de execução do agent.py")
+    print(f"Agente criado: {agent.name}")
+    print("Classe Agent carregada corretamente.")
