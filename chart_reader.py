@@ -4150,7 +4150,7 @@ def main():
             f"Zona: {event['zone_bottom']} - {event['zone_top']}"
         )
 
-    agent_context = "\\n".join(agent_context_lines)
+    agent_context = "\n".join(agent_context_lines)
 
     return {
         "symbol": SYMBOL,
