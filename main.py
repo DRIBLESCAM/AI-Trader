@@ -4,6 +4,8 @@ from contextlib import redirect_stdout
 
 from agents import agents
 from evaluation import evaluate_agents
+from chart_reader import main as analyze_market
+from market_history import SYMBOLS
 
 
 def show_section(title):
@@ -124,6 +126,42 @@ for situation in situations:
             f"{agent.name}: {decision['conclusion']}"
         )
 
+
+# =========================================================
+# ANÁLISE DOS ATIVOS COM DADOS REAIS
+# =========================================================
+
+show_section("ANÁLISE DE MERCADO | BTC, ETH E SOL")
+
+for symbol in SYMBOLS:
+    print(f"\nATIVO: {symbol} | TIMEFRAME: 1D")
+    print("-" * 55)
+
+    try:
+        # Analisa sem abrir três gráficos no navegador nem
+        # repetir o relatório técnico completo no terminal.
+        with redirect_stdout(io.StringIO()):
+            market_analysis = analyze_market(
+                symbol=symbol,
+                timeframe="1D",
+                show_chart=False
+            )
+
+        print(
+            f"Preço: {market_analysis['current_price']:.4f} | "
+            f"Contexto: {market_analysis['context_analysis']['classification']} | "
+            f"Viés: {market_analysis['external_structure']['market_context']['bias']}"
+        )
+
+        for agent in agents:
+            with redirect_stdout(io.StringIO()):
+                decision = agent.reason(market_analysis["agent_context"])
+            print(f"{agent.name}: {decision['conclusion']}")
+
+    except FileNotFoundError as error:
+        print(f"Dados históricos ausentes para {symbol}: {error}")
+    except Exception as error:
+        print(f"Falha ao analisar {symbol}: {error}")
 
 # =========================================================
 # ENCERRAMENTO
