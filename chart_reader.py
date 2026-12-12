@@ -4098,6 +4098,91 @@ def main():
         TIMEFRAME
     )
 
+    # SAÍDA ESTRUTURADA PARA CONSUMO PELOS AGENTES
+    latest_candle = df.iloc[-1]
+
+    agent_context_lines = [
+        f"Ativo: {SYMBOL}",
+        f"Timeframe: {TIMEFRAME}",
+        f"Último candle: {latest_candle['timestamp']}",
+        f"Preço atual: {latest_candle['close']}",
+        f"Viés estrutural: {market_context['bias']}",
+        f"Classificação geral: {context_analysis['classification']}",
+        f"Score de contexto: {context_analysis['score']}",
+    ]
+
+    if context_analysis["latest_structure_event"] is not None:
+        latest_event = context_analysis["latest_structure_event"]
+        agent_context_lines.append(
+            f"Último evento estrutural: {latest_event['type']} "
+            f"({latest_event['direction']}) em {latest_event['timestamp']}"
+        )
+
+    if premium_discount is not None:
+        agent_context_lines.append(
+            f"Premium/Discount: {premium_discount['position']} "
+            f"({premium_discount['position_percentage']:.2f}% do range)"
+        )
+
+    agent_context_lines.append(
+        f"Wyckoff: {wyckoff['status']} | Tipo: {wyckoff['type']} | "
+        f"Fase: {wyckoff['phase']} | Confiança heurística: "
+        f"{wyckoff['confidence']}%"
+    )
+
+    agent_context_lines.append("Evidências do contexto:")
+    agent_context_lines.extend(
+        f"- {item}" for item in context_analysis["evidence"]
+    )
+
+    agent_context_lines.append("Eventos estruturais recentes:")
+    for event in events[-10:]:
+        agent_context_lines.append(
+            f"- {event['type']} ({event['direction']}) | "
+            f"Preço: {event['price']} | Nível: {event['level']} | "
+            f"Data: {event['timestamp']}"
+        )
+
+    agent_context_lines.append("Eventos recentes de liquidez:")
+    for event in liquidity_events[-10:]:
+        agent_context_lines.append(
+            f"- {event['type']} | Preço: {event['price']} | "
+            f"Zona: {event['zone_bottom']} - {event['zone_top']}"
+        )
+
+    agent_context = "\\n".join(agent_context_lines)
+
+    return {
+        "symbol": SYMBOL,
+        "timeframe": TIMEFRAME,
+        "analyzed_at": str(latest_candle["timestamp"]),
+        "current_price": float(latest_candle["close"]),
+        "candles": df,
+        "external_structure": {
+            "raw_swings": raw_swings,
+            "swings": swings,
+            "market_context": market_context,
+            "events": events,
+        },
+        "internal_structure": {
+            "raw_swings": raw_internal_swings,
+            "swings": internal_swings,
+            "events": internal_events,
+        },
+        "premium_discount": premium_discount,
+        "liquidity": {
+            "pools": liquidity_pools,
+            "events": liquidity_events,
+        },
+        "fair_value_gaps": fvgs,
+        "order_blocks": order_blocks,
+        "confluences": confluences,
+        "points_of_interest": pois,
+        "context_analysis": context_analysis,
+        "wyckoff": wyckoff,
+        "agent_context": agent_context,
+    }
+
 
 if __name__ == "__main__":
     main()
