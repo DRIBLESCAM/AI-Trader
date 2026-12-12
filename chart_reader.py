@@ -4007,8 +4007,8 @@ def plot_structure(
 # EXECUÇÃO PRINCIPAL
 # =============================================================
 
-def main():
-    df = load_candles()
+def main(symbol=SYMBOL, timeframe=TIMEFRAME, show_chart=True):
+    df = load_candles(symbol, timeframe)
     df = calculate_atr(df)
 
     # ESTRUTURA EXTERNA
@@ -4076,34 +4076,35 @@ def main():
         events
     )
 
-    plot_structure(
-        df,
-        raw_swings,
-        swings,
-        raw_internal_swings,
-        internal_swings,
-        internal_events,
-        market_context,
-        premium_discount,
-        events,
-        liquidity_pools,
-        liquidity_events,
-        fvgs,
-        order_blocks,
-        confluences,
-        pois,
-        context_analysis,
-        wyckoff,
-        SYMBOL,
-        TIMEFRAME
-    )
+    if show_chart:
+        plot_structure(
+            df,
+            raw_swings,
+            swings,
+            raw_internal_swings,
+            internal_swings,
+            internal_events,
+            market_context,
+            premium_discount,
+            events,
+            liquidity_pools,
+            liquidity_events,
+            fvgs,
+            order_blocks,
+            confluences,
+            pois,
+            context_analysis,
+            wyckoff,
+            symbol,
+            timeframe
+        )
 
     # SAÍDA ESTRUTURADA PARA CONSUMO PELOS AGENTES
     latest_candle = df.iloc[-1]
 
     agent_context_lines = [
-        f"Ativo: {SYMBOL}",
-        f"Timeframe: {TIMEFRAME}",
+        f"Ativo: {symbol}",
+        f"Timeframe: {timeframe}",
         f"Último candle: {latest_candle['timestamp']}",
         f"Preço atual: {latest_candle['close']}",
         f"Viés estrutural: {market_context['bias']}",
@@ -4153,8 +4154,8 @@ def main():
     agent_context = "\n".join(agent_context_lines)
 
     return {
-        "symbol": SYMBOL,
-        "timeframe": TIMEFRAME,
+        "symbol": symbol,
+        "timeframe": timeframe,
         "analyzed_at": str(latest_candle["timestamp"]),
         "current_price": float(latest_candle["close"]),
         "candles": df,
