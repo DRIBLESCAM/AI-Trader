@@ -483,7 +483,7 @@ class Agent:
         invalidacao = []
 
         lines = [
-            line.strip().lstrip("-").strip()
+            line.strip()
             for line in situation_text.splitlines()
             if line.strip()
         ]
