@@ -465,418 +465,300 @@ class Agent:
 
     def reason(self, situation):
 
-        print(
-            f"\n{self.name} analisando a situação..."
-        )
+        print(f"\n{self.name} analisando a situação...")
 
+        situation_text = str(situation or "")
+        text = self.normalize(situation_text)
         concepts = self.find_relevant_concepts(
-            situation,
-            limit=6
-        )
-
-        if not concepts:
-
-            print(
-                f"{self.name}: não encontrei conceitos "
-                "suficientes para analisar essa situação."
-            )
-
-            practice = {
-
-                "agent": self.name,
-                "timestamp": datetime.now().astimezone().isoformat(
-                    timespec="seconds"
-                ),
-                "situation": situation,
-                "conclusion": "Conhecimento insuficiente",
-                "concepts": [],
-                "analysis": {
-
-                    "contexto": [],
-                    "evidencias": [],
-                    "cuidados": [],
-                    "confirmacoes": []
-
-                }
-
-            }
-
-            self.practice_history.append(practice)
-
-            return practice
-
-        print(
-            f"{self.name} encontrou os conceitos:"
-        )
-
-        for concept in concepts:
-            print(f"- {concept['titulo']}")
-
-        text = self.normalize(situation)
-
-        concept_text = " ".join(
-
-            self.normalize(
-                f"{concept['titulo']} {concept['conteudo']}"
-            )
-
-            for concept in concepts
-
+            situation_text,
+            limit=8
         )
 
         contexto = []
         evidencias = []
+        confluencias = []
+        contradicoes = []
         cuidados = []
         confirmacoes = []
+        invalidacao = []
 
-        alta = bool(
-            re.search(
-                r"tendencia de alta|tendencia altista|mercado altista",
-                text
+        lines = [
+            line.strip().lstrip("-").strip()
+            for line in situation_text.splitlines()
+            if line.strip()
+        ]
+
+        def find_value(pattern):
+            match = re.search(pattern, text)
+            return match.group(1).strip() if match else None
+
+        bias = find_value(
+            r"vies estrutural\s*:\s*(bullish|bearish|neutral)"
+        )
+        classification = find_value(
+            r"classificacao geral\s*:\s*(bullish|bearish|neutral|mixed)"
+        )
+        score = find_value(r"score de contexto\s*:\s*(-?\d+(?:\.\d+)?)")
+        latest_event_line = find_value(
+            r"ultimo evento estrutural\s*:\s*([^\n]+)"
+        )
+        wyckoff_line = find_value(r"wyckoff\s*:\s*([^\n]+)")
+        premium_line = find_value(r"premium/discount\s*:\s*([^\n]+)")
+
+        latest_event_direction = None
+        if latest_event_line:
+            direction_match = re.search(
+                r"\b(bullish|bearish|neutral)\b",
+                latest_event_line
             )
-        )
+            if direction_match:
+                latest_event_direction = direction_match.group(1)
 
-        baixa = bool(
-            re.search(
-                r"tendencia de baixa|tendencia baixista|mercado baixista",
-                text
-            )
-        )
+        evidence_section = False
+        recent_structure_section = False
+        recent_liquidity_section = False
+        recent_structure_events = []
+        recent_liquidity_events = []
 
-        suporte = "suporte" in text
-        resistencia = "resistencia" in text
-        rejeicao = "rejeicao" in text
+        for line in lines:
+            normalized_line = self.normalize(line)
 
-        volume_comprador = bool(
-            re.search(
-                r"volume comprador aumentou|aumento do volume comprador|pressao compradora|forca compradora",
-                text
-            )
-        )
+            if normalized_line.startswith("evidencias do contexto"):
+                evidence_section = True
+                recent_structure_section = False
+                recent_liquidity_section = False
+                continue
 
-        volume_vendedor = bool(
-            re.search(
-                r"volume vendedor aumentou|aumento do volume vendedor|pressao vendedora|forca vendedora",
-                text
-            )
-        )
+            if normalized_line.startswith("eventos estruturais recentes"):
+                evidence_section = False
+                recent_structure_section = True
+                recent_liquidity_section = False
+                continue
 
-        volume_generico = bool(
-            re.search(
-                r"aumento de volume|volume aumentou|volume crescente",
-                text
-            )
-        )
+            if normalized_line.startswith("eventos recentes de liquidez"):
+                evidence_section = False
+                recent_structure_section = False
+                recent_liquidity_section = True
+                continue
 
-        volume_fraco = bool(
-            re.search(
-                r"volume fraco|volume baixo|pouco volume|volume reduzido",
-                text
-            )
-        )
+            if (
+                evidence_section
+                and line.startswith("-")
+            ):
+                evidencias.append(line)
 
-        volume_forte = (
-            volume_comprador
-            or volume_vendedor
-            or volume_generico
-        )
+            elif recent_structure_section and line.startswith("-"):
+                recent_structure_events.append(line)
 
-        sem_confirmacao = bool(
-            re.search(
-                r"ainda nao rompeu|nao rompeu|sem confirmacao|nao confirmou|nao ha confirmacao",
-                text
-            )
-        )
+            elif recent_liquidity_section and line.startswith("-"):
+                recent_liquidity_events.append(line)
 
-        rompeu_maxima = bool(
-            re.search(
-                r"rompeu a maxima|rompeu maxima|superou a maxima|fechou acima da maxima",
-                text
-            )
-        )
+        if bias:
+            contexto.append(f"Viés estrutural informado pelo Chart Reader: {bias.upper()}.")
 
-        perdeu_minima = bool(
-            re.search(
-                r"perdeu a minima|perdeu minima|rompeu para baixo|fechou abaixo da minima",
-                text
-            )
-        )
-
-        conflito_alta = (
-            alta
-            and resistencia
-            and rejeicao
-            and volume_vendedor
-        )
-
-        conflito_baixa = (
-            baixa
-            and suporte
-            and rejeicao
-            and volume_comprador
-        )
-
-        contraditorio = (
-            (alta and baixa)
-            or conflito_alta
-            or conflito_baixa
-        )
-
-        if alta:
-
+        if classification:
             contexto.append(
-                "O contexto apresentado indica tendência de alta."
+                f"Classificação geral do mercado: {classification.upper()}."
             )
 
-        if baixa:
+        if score is not None:
+            contexto.append(f"Score hierárquico do contexto: {score}.")
 
-            contexto.append(
-                "O contexto apresentado indica tendência de baixa."
+        if latest_event_line:
+            contexto.append(f"Último evento estrutural: {latest_event_line}.")
+
+        if premium_line:
+            contexto.append(f"Leitura de Premium/Discount: {premium_line}.")
+
+        if wyckoff_line:
+            contexto.append(f"Leitura independente de Wyckoff: {wyckoff_line}.")
+
+        if recent_structure_events:
+            evidencias.extend(
+                f"Evento estrutural recente: {item}"
+                for item in recent_structure_events[-4:]
             )
 
-        if suporte:
-
-            evidencias.append(
-                "Existe uma região de suporte mencionada."
+        if recent_liquidity_events:
+            evidencias.extend(
+                f"Evento de liquidez recente: {item}"
+                for item in recent_liquidity_events[-4:]
             )
 
-        if resistencia:
+        for item in evidencias:
+            normalized_item = self.normalize(item)
+            if "confluencia" in normalized_item:
+                confluencias.append(item)
 
-            evidencias.append(
-                "Existe uma região de resistência mencionada."
-            )
-
-        if rejeicao:
-
-            evidencias.append(
-                "Foi identificado um candle ou sinal de rejeição."
-            )
-
-        if volume_comprador:
-
-            evidencias.append(
-                "Foi mencionada pressão ou aumento de volume comprador."
-            )
-
-        if volume_vendedor:
-
-            evidencias.append(
-                "Foi mencionada pressão ou aumento de volume vendedor."
-            )
-
-        if volume_generico and not (
-            volume_comprador or volume_vendedor
-        ):
-
-            evidencias.append(
-                "Foi mencionado aumento de volume, sem especificação do lado dominante."
-            )
-
-        if volume_fraco:
-
-            cuidados.append(
-                "O volume está fraco, reduzindo a força da confirmação."
-            )
-
-        if "liquidez" in text:
-
-            cuidados.append(
-                "É necessário verificar se houve captura ou reação em uma região de liquidez."
-            )
-
-        if "estrutura" in concept_text or "estrutura" in text:
-
-            confirmacoes.append(
-                "Verificar a estrutura dos topos e fundos antes de tomar uma decisão."
-            )
-
-        if "stop" in concept_text or "risco" in concept_text:
-
-            cuidados.append(
-                "Avaliar o risco e definir o ponto de invalidação antes de operar."
-            )
-
-        if contraditorio:
-
-            conclusion = (
-                "Cenário contraditório: o contexto e as evidências "
-                "apresentam sinais opostos. Aguardar confirmação "
-                "antes de considerar uma operação."
-            )
-
-            if conflito_alta:
-
-                cuidados.append(
-                    "A tendência é de alta, mas a resistência, a rejeição "
-                    "e a pressão vendedora representam sinais contrários."
+        if bias and classification:
+            if (
+                bias != "neutral"
+                and classification != "mixed"
+                and classification != "neutral"
+                and bias != classification
+            ):
+                contradicoes.append(
+                    "O viés estrutural e a classificação geral apontam direções diferentes."
                 )
 
-            elif conflito_baixa:
+        if (
+            bias
+            and latest_event_direction
+            and bias != "neutral"
+            and latest_event_direction != "neutral"
+            and bias != latest_event_direction
+        ):
+            contradicoes.append(
+                "O último evento estrutural aponta direção diferente do viés estrutural predominante."
+            )
 
-                cuidados.append(
-                    "A tendência é de baixa, mas o suporte, a rejeição "
-                    "e a pressão compradora representam sinais contrários."
-                )
+        normalized_wyckoff = self.normalize(wyckoff_line or "")
+        if (
+            ("distribuicao" in normalized_wyckoff and bias == "bullish")
+            or ("acumulacao" in normalized_wyckoff and bias == "bearish")
+        ):
+            contradicoes.append(
+                "Wyckoff apresenta uma leitura que diverge do viés estrutural; os módulos devem ser avaliados separadamente."
+            )
 
-            else:
+        if contradicoes:
+            cuidados.append(
+                "Não tratar leituras divergentes como confirmação operacional."
+            )
 
-                cuidados.append(
-                    "Foram identificadas indicações simultâneas de alta e baixa."
-                )
-
+        if bias in ("bullish", "bearish"):
             confirmacoes.append(
-                "Aguardar resolução do conflito e confirmação da estrutura."
+                "Verificar se a estrutura que sustenta o viés permanece válida nos timeframes de execução."
             )
 
-        elif sem_confirmacao or volume_fraco:
-
-            conclusion = (
-                "Aguardar: existe uma possibilidade, mas não há "
-                "confirmação suficiente para entrar."
-            )
-
+        if latest_event_line:
             confirmacoes.append(
-                "Aguardar rompimento válido e confirmação do volume."
+                "Acompanhar a reação do preço após o último evento estrutural, sem presumir continuidade automática."
             )
 
-        elif (
-            alta
-            and suporte
-            and rejeicao
-            and rompeu_maxima
-            and volume_forte
-            and not volume_vendedor
-        ):
-
-            conclusion = (
-                "Hipótese de compra confirmada pelo rompimento "
-                "da máxima com aumento de volume."
-            )
-
+        if recent_liquidity_events:
             confirmacoes.append(
-                "Verificar se o fechamento confirmou o rompimento "
-                "e se o stop está em um nível técnico válido."
+                "Avaliar se o evento de liquidez recente foi seguido por deslocamento e confirmação estrutural."
+            )
+        elif "liquidez" in text:
+            cuidados.append(
+                "Há referências a liquidez, mas o contexto não confirma um sweep recente."
             )
 
-        elif (
-            baixa
-            and resistencia
-            and rejeicao
-            and perdeu_minima
-            and volume_forte
-            and not volume_comprador
+        if "poi" in text or "order block" in text or "fair value gap" in text or "fvg" in text:
+            cuidados.append(
+                "Não presumir que uma zona é válida apenas por existir; verificar direção, estado, distância e reação do preço."
+            )
+
+        if "premium/discount" in text and (
+            "nao disponivel" in text or "sem range ativo" in text
         ):
-
-            conclusion = (
-                "Hipótese de venda confirmada pela perda "
-                "da mínima com aumento de volume."
+            cuidados.append(
+                "Premium/Discount não possui range ativo confiável neste contexto; não usar essa leitura como filtro."
             )
 
+        invalidacao.append(
+            "O resumo recebido não informa um preço objetivo de invalidação. Definir esse nível a partir do pivô ou zona estrutural que sustenta a hipótese; não estimar um preço."
+        )
+
+        if not bias and not classification:
+            conclusion = (
+                "Contexto insuficiente: não foi possível identificar um viés "
+                "estrutural ou uma classificação geral confiável."
+            )
             confirmacoes.append(
-                "Verificar se o fechamento confirmou o rompimento "
-                "e se o stop está em um nível técnico válido."
+                "Obter uma leitura estrutural válida antes de formular uma hipótese."
             )
 
-        elif (
-            "liquidez" in text
-            and "choch" in text
-        ):
-
+        elif contradicoes:
             conclusion = (
-                "Possível mudança de estrutura após liquidez e CHoCH, "
-                "ainda dependente de confirmação."
+                "Cenário com divergências entre as leituras. Preservar o viés "
+                "como hipótese contextual e aguardar resolução; sem autorização de entrada."
             )
 
-            confirmacoes.append(
-                "Aguardar confirmação da mudança de estrutura."
-            )
-
-        elif (
-            "order block" in concept_text
-            and "fvg" in concept_text
-        ):
-
+        elif bias == "bullish" and classification == "bullish":
             conclusion = (
-                "Existe conhecimento sobre uma possível confluência "
-                "entre Order Block e FVG. É necessário confirmar "
-                "se essa confluência está presente na situação."
+                "Contexto predominante BULLISH, com alinhamento entre estrutura "
+                "e classificação geral. Isso não confirma uma entrada; é necessário "
+                "avaliar gatilho, risco e invalidação no timeframe operacional."
             )
 
-        elif (
-            "premium" in text
-            or "discount" in text
-        ):
-
+        elif bias == "bearish" and classification == "bearish":
             conclusion = (
-                "A região do preço deve ser analisada em relação "
-                "a Premium e Discount."
+                "Contexto predominante BEARISH, com alinhamento entre estrutura "
+                "e classificação geral. Isso não confirma uma entrada; é necessário "
+                "avaliar gatilho, risco e invalidação no timeframe operacional."
             )
 
-        elif (
-            "risco" in concept_text
-            and (
-                "1:2" in concept_text
-                or "1:3" in concept_text
-                or "retorno" in concept_text
-            )
-        ):
-
+        elif classification == "mixed" or bias == "neutral":
             conclusion = (
-                "É necessário avaliar risco, retorno "
-                "e proporção da operação."
+                "Contexto misto ou neutro. Não há direção predominante suficiente "
+                "para sustentar uma hipótese operacional neste momento."
             )
 
         else:
-
             conclusion = (
-                "A situação exige mais contexto antes "
-                "de definir uma hipótese operacional."
+                "Leitura parcial: há informações de contexto, mas elas não "
+                "formam alinhamento suficiente para uma hipótese operacional."
             )
 
-        for title, items in (
-
-            ("CONTEXTO", contexto),
-            ("EVIDÊNCIAS", evidencias),
-            ("CUIDADOS", cuidados),
-            ("CONFIRMAÇÕES NECESSÁRIAS", confirmacoes)
-
-        ):
-
-            print(f"{self.name} - {title}:")
-
-            for item in items or [
-                "Nenhum item específico identificado."
-            ]:
-
-                print(f"- {item}")
-
-        print(f"{self.name} - CONCLUSÃO:")
-        print(f"- {conclusion}")
+        if not concepts:
+            cuidados.append(
+                "Não foram recuperados conceitos específicos da base de conhecimento para esta situação."
+            )
 
         practice = {
-
             "agent": self.name,
             "timestamp": datetime.now().astimezone().isoformat(
                 timespec="seconds"
             ),
-            "situation": situation,
+            "situation": situation_text,
             "concepts": concepts,
             "conclusion": conclusion,
             "analysis": {
-
                 "contexto": contexto,
                 "evidencias": evidencias,
+                "confluencias": confluencias,
+                "contradicoes": contradicoes,
                 "cuidados": cuidados,
-                "confirmacoes": confirmacoes
-
+                "confirmacoes": confirmacoes,
+                "invalidacao": invalidacao
             }
-
         }
 
+        print(f"{self.name} - CONTEXTO:")
+        for item in contexto or ["Contexto não identificado."]:
+            print(f"- {item}")
+
+        print(f"{self.name} - EVIDÊNCIAS:")
+        for item in evidencias or ["Nenhuma evidência específica recebida."]:
+            print(f"- {item}")
+
+        print(f"{self.name} - CONFLUÊNCIAS:")
+        for item in confluencias or ["Nenhuma confluência explícita no resumo recebido."]:
+            print(f"- {item}")
+
+        print(f"{self.name} - CONTRADIÇÕES:")
+        for item in contradicoes or ["Nenhuma divergência identificada entre os campos disponíveis."]:
+            print(f"- {item}")
+
+        print(f"{self.name} - CUIDADOS:")
+        for item in cuidados or ["Manter avaliação de risco antes de qualquer operação."]:
+            print(f"- {item}")
+
+        print(f"{self.name} - CONFIRMAÇÕES NECESSÁRIAS:")
+        for item in confirmacoes or ["Aguardar novos dados de preço e estrutura."]:
+            print(f"- {item}")
+
+        print(f"{self.name} - INVALIDAÇÃO:")
+        for item in invalidacao:
+            print(f"- {item}")
+
+        print(f"{self.name} - CONCLUSÃO:")
+        print(f"- {conclusion}")
+
         self.practice_history.append(practice)
-
         return practice
-
 
 if __name__ == "__main__":
 
