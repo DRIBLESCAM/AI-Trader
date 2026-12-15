@@ -531,8 +531,19 @@ class Agent:
                 "resistencia" in text
                 and "rejeicao" in text
             )
-            bullish_breakout = bool(
-                re.search(r"rompeu a maxima|rompimento da maxima", text)
+            bullish_breakout = (
+                bool(
+                    re.search(
+                        r"\brompeu a maxima\b|\brompimento da maxima\b",
+                        text
+                    )
+                )
+                and not bool(
+                    re.search(
+                        r"(?:ainda\s+)?nao\s+rompeu\s+a\s+maxima",
+                        text
+                    )
+                )
             )
             bearish_breakdown = bool(
                 re.search(r"perdeu a minima|rompimento da minima", text)
