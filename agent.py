@@ -496,7 +496,7 @@ class Agent:
             r"vies estrutural\s*:\s*(bullish|bearish|neutral)"
         )
         classification = find_value(
-            r"classificacao geral\s*:\s*(bullish|bearish|neutral|mixed)"
+            r"classificacao geral\s*:\s*(bullish|bearish|neutral|neutro|mixed|misto)"
         )
         score = find_value(r"score de contexto\s*:\s*(-?\d+(?:\.\d+)?)")
         latest_event_line = find_value(
@@ -690,7 +690,7 @@ class Agent:
                 "avaliar gatilho, risco e invalidação no timeframe operacional."
             )
 
-        elif classification == "mixed" or bias == "neutral":
+        elif classification in ("mixed", "misto") or bias in ("neutral", "neutro"):
             conclusion = (
                 "Contexto misto ou neutro. Não há direção predominante suficiente "
                 "para sustentar uma hipótese operacional neste momento."
