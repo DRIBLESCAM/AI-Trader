@@ -1,4 +1,3 @@
-
 import io
 from contextlib import redirect_stdout
 
@@ -8,15 +7,73 @@ from chart_reader import main as analyze_market
 from market_history import SYMBOLS
 
 
+BTC_TIMEFRAMES = ["1D", "4H", "1H", "15m"]
+
+
 def show_section(title):
     print("\n" + "=" * 55)
     print(f"{title:^55}")
     print("=" * 55)
 
 
-# =========================================================
+def analyze_symbol(symbol, timeframes):
+    analyses = []
+
+    for timeframe in timeframes:
+        print(f"\nATIVO: {symbol} | TIMEFRAME: {timeframe}")
+        print("-" * 55)
+
+        with redirect_stdout(io.StringIO()):
+            market_analysis = analyze_market(
+                symbol=symbol,
+                timeframe=timeframe,
+                show_chart=False
+            )
+
+        analyses.append(market_analysis)
+
+        print(
+            f"Preço: {market_analysis['current_price']:.4f} | "
+            f"Contexto: {market_analysis['context_analysis']['classification']} | "
+            f"Viés: {market_analysis['external_structure']['market_context']['bias']}"
+        )
+
+    return analyses
+
+
+def build_hierarchical_context(symbol, analyses):
+    lines = [
+        f"ATIVO: {symbol}",
+        "ANÁLISE MULTI-TIMEFRAME — LEITURA HIERÁRQUICA",
+        "ORDEM DE LEITURA: do timeframe maior para o menor.",
+        (
+            "REGRA: o timeframe maior estabelece o contexto. "
+            "Os timeframes menores detalham a estrutura e possíveis "
+            "confirmações, sem apagar ou contradizer silenciosamente "
+            "o contexto superior."
+        ),
+        (
+            "Não tratar cada timeframe como uma análise isolada. "
+            "Relacionar as evidências entre eles e apontar divergências "
+            "quando existirem."
+        ),
+    ]
+
+    for analysis in analyses:
+        lines.extend([
+            "",
+            "=" * 55,
+            f"TIMEFRAME: {analysis['timeframe']}",
+            "=" * 55,
+            analysis["agent_context"],
+        ])
+
+    return "\n".join(lines)
+
+
+# ============================================================
 # INICIALIZAÇÃO
-# =========================================================
+# ============================================================
 
 show_section("AI-TRADER")
 
@@ -24,16 +81,16 @@ print(f"\nSistema iniciado com {len(agents)} agentes.")
 print("Carregando conhecimento e realizando avaliação...")
 
 
-# =========================================================
+# ============================================================
 # AVALIAÇÃO
-# =========================================================
+# ============================================================
 
 results = evaluate_agents()
 
 
-# =========================================================
+# ============================================================
 # CONHECIMENTO
-# =========================================================
+# ============================================================
 
 show_section("CONHECIMENTO DOS AGENTES")
 
@@ -48,9 +105,9 @@ for agent in agents:
     )
 
 
-# =========================================================
+# ============================================================
 # RESULTADOS
-# =========================================================
+# ============================================================
 
 show_section("RESULTADO DA AVALIAÇÃO")
 
@@ -62,9 +119,9 @@ for agent_name, result in results.items():
     )
 
 
-# =========================================================
+# ============================================================
 # CENÁRIOS DE RACIOCÍNIO
-# =========================================================
+# ============================================================
 
 situations = [
     {
@@ -106,56 +163,50 @@ situations = [
 ]
 
 
-# =========================================================
-# ANÁLISES
-# =========================================================
-
-show_section("ANÁLISES DOS AGENTES")
+show_section("CENÁRIOS DE RACIOCÍNIO")
 
 for situation in situations:
-
     print(f"\nCENÁRIO: {situation['name']}")
     print("-" * 55)
 
     for agent in agents:
-
         with redirect_stdout(io.StringIO()):
             decision = agent.reason(situation["text"])
 
-        print(
-            f"{agent.name}: {decision['conclusion']}"
-        )
+        print(f"{agent.name}: {decision['conclusion']}")
 
 
-# =========================================================
+# ============================================================
 # ANÁLISE DOS ATIVOS COM DADOS REAIS
-# =========================================================
+# ============================================================
 
 show_section("ANÁLISE DE MERCADO | BTC, ETH E SOL")
 
 for symbol in SYMBOLS:
-    print(f"\nATIVO: {symbol} | TIMEFRAME: 1D")
-    print("-" * 55)
-
     try:
-        # Analisa sem abrir três gráficos no navegador nem
-        # repetir o relatório técnico completo no terminal.
-        with redirect_stdout(io.StringIO()):
-            market_analysis = analyze_market(
-                symbol=symbol,
-                timeframe="1D",
-                show_chart=False
+        if symbol == "BTCUSDT":
+            timeframes = BTC_TIMEFRAMES
+            print(
+                "\nBTCUSDT será analisado hierarquicamente: "
+                + " > ".join(timeframes)
             )
+        else:
+            timeframes = ["1D"]
+            print(f"\n{symbol} permanece na análise diária (1D).")
 
-        print(
-            f"Preço: {market_analysis['current_price']:.4f} | "
-            f"Contexto: {market_analysis['context_analysis']['classification']} | "
-            f"Viés: {market_analysis['external_structure']['market_context']['bias']}"
-        )
+        analyses = analyze_symbol(symbol, timeframes)
+
+        if symbol == "BTCUSDT":
+            agent_context = build_hierarchical_context(symbol, analyses)
+        else:
+            agent_context = analyses[0]["agent_context"]
+
+        print("\nDECISÕES DOS AGENTES:")
 
         for agent in agents:
             with redirect_stdout(io.StringIO()):
-                decision = agent.reason(market_analysis["agent_context"])
+                decision = agent.reason(agent_context)
+
             print(f"{agent.name}: {decision['conclusion']}")
 
     except FileNotFoundError as error:
@@ -163,9 +214,10 @@ for symbol in SYMBOLS:
     except Exception as error:
         print(f"Falha ao analisar {symbol}: {error}")
 
-# =========================================================
+
+# ============================================================
 # ENCERRAMENTO
-# =========================================================
+# ============================================================
 
 show_section("EXECUÇÃO CONCLUÍDA")
 
