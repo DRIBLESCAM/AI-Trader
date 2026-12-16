@@ -867,7 +867,7 @@ class Agent:
         situation_text = str(situation or "")
         timeframe_order = ["1D", "4H", "1H", "30m", "15m", "5m"]
         parts = re.split(
-            r"(?im)^TIMEFRAME:\s*(1D|4H|1H|30m|15m|5m)\s*$",
+            r"(?m)^TIMEFRAME:\s*(1D|4H|1H|30m|15m|5m)\s*$",
             situation_text
         )
 
