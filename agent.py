@@ -858,6 +858,186 @@ class Agent:
         self.practice_history.append(practice)
         return practice
 
+
+    def reason_hierarchical(self, situation):
+        """
+        Compara leituras multi-timeframe sem permitir que um timeframe
+        menor substitua silenciosamente o contexto de um timeframe maior.
+        """
+        situation_text = str(situation or "")
+        timeframe_order = ["1D", "4H", "1H", "30m", "15m", "5m"]
+        parts = re.split(
+            r"(?im)^TIMEFRAME:\\s*(1D|4H|1H|30m|15m|5m)\\s*$",
+            situation_text
+        )
+
+        readings = {}
+        for index in range(1, len(parts), 2):
+            timeframe = parts[index].strip()
+            section = parts[index + 1] if index + 1 < len(parts) else ""
+            normalized = self.normalize(section)
+
+            bias_match = re.search(
+                r"vies estrutural\\s*:\\s*(bullish|bearish|neutral)",
+                normalized
+            )
+            classification_match = re.search(
+                r"classificacao geral\\s*:\\s*(bullish|bearish|neutral|neutro|mixed|misto)",
+                normalized
+            )
+            score_match = re.search(
+                r"score de contexto\\s*:\\s*(-?\\d+(?:\\.\\d+)?)",
+                normalized
+            )
+
+            bias = bias_match.group(1) if bias_match else "unknown"
+            classification = (
+                classification_match.group(1)
+                if classification_match else "unknown"
+            )
+            if classification in ("misto", "mixed", "neutro"):
+                classification = "neutral"
+
+            readings[timeframe] = {
+                "bias": bias,
+                "classification": classification,
+                "score": float(score_match.group(1)) if score_match else None,
+            }
+
+        available = [
+            timeframe for timeframe in timeframe_order
+            if timeframe in readings
+        ]
+
+        if len(available) < 2:
+            return self.reason(situation_text)
+
+        macro_timeframes = ["1D", "4H", "1H"]
+        operational_timeframes = ["30m", "15m", "5m"]
+
+        macro_bias = None
+        for timeframe in macro_timeframes:
+            reading = readings.get(timeframe)
+            if reading and reading["bias"] in ("bullish", "bearish"):
+                macro_bias = reading["bias"]
+                break
+
+        if macro_bias is None:
+            for timeframe in operational_timeframes:
+                reading = readings.get(timeframe)
+                if reading and reading["bias"] in ("bullish", "bearish"):
+                    macro_bias = reading["bias"]
+                    break
+
+        details = []
+        contradictions = []
+        aligned_operational = []
+        opposing_operational = []
+        neutral_operational = []
+
+        for timeframe in available:
+            reading = readings[timeframe]
+            details.append(
+                f"{timeframe}: viés {reading['bias'].upper()} / "
+                f"classificação {reading['classification'].upper()}."
+            )
+
+            if timeframe in operational_timeframes:
+                if reading["bias"] == "neutral" or reading["bias"] == "unknown":
+                    neutral_operational.append(timeframe)
+                elif macro_bias and reading["bias"] == macro_bias:
+                    aligned_operational.append(timeframe)
+                elif macro_bias and reading["bias"] in ("bullish", "bearish"):
+                    opposing_operational.append(timeframe)
+
+        for timeframe in available:
+            reading = readings[timeframe]
+            if (
+                macro_bias
+                and timeframe in macro_timeframes
+                and reading["bias"] in ("bullish", "bearish")
+                and reading["bias"] != macro_bias
+            ):
+                contradictions.append(
+                    f"{timeframe} apresenta viés {reading['bias'].upper()}, "
+                    f"divergente do contexto macro {macro_bias.upper()}."
+                )
+
+        if opposing_operational:
+            contradictions.append(
+                "Timeframes operacionais em direção contrária ao contexto "
+                f"macro: {', '.join(opposing_operational)}."
+            )
+
+        if not macro_bias:
+            conclusion = (
+                "Não foi possível estabelecer um viés macro direcional. "
+                "Manter observação e aguardar uma estrutura superior mais clara; "
+                "sem autorização de entrada."
+            )
+        elif contradictions:
+            conclusion = (
+                f"Contexto macro {macro_bias.upper()} com divergências entre "
+                "timeframes. Preservar o viés como hipótese e aguardar resolução; "
+                "sem autorização de entrada."
+            )
+        elif len(aligned_operational) >= 2:
+            conclusion = (
+                f"Contexto macro {macro_bias.upper()} com alinhamento contextual "
+                f"em {', '.join(aligned_operational)}. Isso ainda não confirma "
+                "um gatilho: verificar POI, reação, confirmação estrutural, "
+                "risco e invalidação no timeframe de execução."
+            )
+        else:
+            aligned_text = (
+                ", ".join(aligned_operational)
+                if aligned_operational else "nenhum timeframe operacional"
+            )
+            neutral_text = (
+                ", ".join(neutral_operational)
+                if neutral_operational else "nenhum"
+            )
+            conclusion = (
+                f"Contexto macro {macro_bias.upper()}, mas sem alinhamento "
+                "operacional suficiente. Timeframes alinhados: "
+                f"{aligned_text}. Timeframes neutros/sem direção: {neutral_text}. "
+                "Aguardar desenvolvimento; sem autorização de entrada."
+            )
+
+        practice = {
+            "agent": self.name,
+            "timestamp": datetime.now().astimezone().isoformat(
+                timespec="seconds"
+            ),
+            "situation": situation_text,
+            "timeframe_readings": readings,
+            "conclusion": conclusion,
+            "analysis": {
+                "hierarchical_readings": details,
+                "contradictions": contradictions,
+                "operational_alignment": aligned_operational,
+                "operational_opposition": opposing_operational,
+                "operational_neutral": neutral_operational,
+                "rule": (
+                    "Timeframes maiores definem o contexto; menores refinam "
+                    "a leitura e não autorizam entrada isoladamente."
+                )
+            }
+        }
+
+        print(f"\\n{self.name} - LEITURA HIERÁRQUICA:")
+        for detail in details:
+            print(f"- {detail}")
+        print(f"{self.name} - CONFLITOS:")
+        for item in contradictions or ["Nenhum conflito direcional identificado."]:
+            print(f"- {item}")
+        print(f"{self.name} - CONCLUSÃO:")
+        print(f"- {conclusion}")
+
+        self.practice_history.append(practice)
+        return practice
+
+
 if __name__ == "__main__":
 
     agent = Agent("Teste")
