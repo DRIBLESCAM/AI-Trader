@@ -41,6 +41,168 @@ def analyze_symbol(symbol, timeframes):
     return analyses
 
 
+def format_price_zone(item):
+    try:
+        return f"{float(item['bottom']):.4f}-{float(item['top']):.4f}"
+    except (KeyError, TypeError, ValueError):
+        return "zona não informada"
+
+
+def build_structural_summary(analysis):
+    timeframe = analysis["timeframe"]
+    lines = [f"EVIDÊNCIAS ESTRUTURAIS | {timeframe}"]
+
+    external_events = analysis.get("external_structure", {}).get("events", [])
+    internal_events = analysis.get("internal_structure", {}).get("events", [])
+    liquidity_events = analysis.get("liquidity", {}).get("events", [])
+    pois = analysis.get("points_of_interest", [])
+    order_blocks = analysis.get("order_blocks", [])
+    fvgs = analysis.get("fair_value_gaps", [])
+    confluences = analysis.get("confluences", [])
+
+    lines.append("Estrutura externa recente:")
+    for event in external_events[-4:]:
+        lines.append(
+            f"- {event.get('type', 'EVENTO')} | "
+            f"{event.get('direction', 'SEM DIREÇÃO')} | "
+            f"nível {event.get('level', 'N/D')} | preço {event.get('price', 'N/D')}"
+        )
+    if not external_events:
+        lines.append("- Sem eventos externos recentes detectados.")
+
+    lines.append("Microestrutura interna recente:")
+    for event in internal_events[-4:]:
+        lines.append(
+            f"- {event.get('type', 'EVENTO')} | "
+            f"{event.get('direction', 'SEM DIREÇÃO')} | "
+            f"nível {event.get('level', 'N/D')} | preço {event.get('price', 'N/D')}"
+        )
+    if not internal_events:
+        lines.append("- Sem eventos internos recentes detectados.")
+
+    lines.append("POIs relevantes:")
+    relevant_pois = [
+        poi for poi in pois
+        if poi.get("status") not in ("INVALIDADO", "PREENCHIDO", "DESCARTADA")
+        and poi.get("proximity") in ("MUITO PRÓXIMO", "PRÓXIMO")
+    ][:6]
+    for poi in relevant_pois:
+        lines.append(
+            f"- {poi.get('type')} | direção {poi.get('direction')} | "
+            f"zona {format_price_zone(poi)} | status {poi.get('status')} | "
+            f"relevância {poi.get('relevance')} | proximidade {poi.get('proximity')} | "
+            f"localização {poi.get('location_context')}"
+        )
+    if not relevant_pois:
+        lines.append("- Nenhum POI próximo classificado como relevante.")
+
+    lines.append("Order Blocks ativos ou mitigados:")
+    active_obs = [
+        ob for ob in order_blocks
+        if ob.get("status") in ("ATIVO", "MITIGADO")
+    ][-5:]
+    for ob in active_obs:
+        lines.append(
+            f"- {ob.get('type')} | zona {format_price_zone(ob)} | "
+            f"status {ob.get('status')} | confirmação {ob.get('confirmation_type')}"
+        )
+    if not active_obs:
+        lines.append("- Nenhum Order Block ativo ou mitigado.")
+
+    lines.append("FVGs abertos ou mitigados:")
+    active_fvgs = [
+        gap for gap in fvgs
+        if gap.get("status") in ("ABERTO", "MITIGADO")
+    ][-5:]
+    for gap in active_fvgs:
+        lines.append(
+            f"- {gap.get('type')} | zona {format_price_zone(gap)} | "
+            f"status {gap.get('status')}"
+        )
+    if not active_fvgs:
+        lines.append("- Nenhum FVG aberto ou mitigado.")
+
+    lines.append("Eventos recentes de liquidez:")
+    for event in liquidity_events[-4:]:
+        lines.append(
+            f"- {event.get('type')} | direção {event.get('direction')} | "
+            f"zona {event.get('zone_bottom')}-{event.get('zone_top')} | "
+            f"preço {event.get('price')}"
+        )
+    if not liquidity_events:
+        lines.append("- Nenhum evento recente de liquidez.")
+
+    lines.append("Confluências OB + FVG:")
+    valid_confluences = [
+        item for item in confluences
+        if item.get("quality") in ("FORTE", "MODERADA")
+    ][-4:]
+    for item in valid_confluences:
+        lines.append(
+            f"- {item.get('quality')} | {item.get('ob_type')} | "
+            f"zona {format_price_zone(item)} | sobreposição "
+            f"{item.get('relative_overlap', 0):.1f}%"
+        )
+    if not valid_confluences:
+        lines.append("- Nenhuma confluência OB + FVG forte ou moderada.")
+
+    wyckoff = analysis.get("wyckoff", {})
+    lines.append(
+        f"Wyckoff: {wyckoff.get('status', 'N/D')} | "
+        f"tipo {wyckoff.get('type', 'N/D')} | fase {wyckoff.get('phase', 'N/D')} | "
+        f"confiança heurística {wyckoff.get('confidence', 0)}%"
+    )
+    return lines
+
+
+def find_cross_timeframe_poi_overlaps(analyses):
+    candidates = []
+    for analysis in analyses:
+        timeframe = analysis["timeframe"]
+        for poi in analysis.get("points_of_interest", []):
+            if poi.get("status") in ("INVALIDADO", "PREENCHIDO", "DESCARTADA"):
+                continue
+            if poi.get("direction") not in ("BULLISH", "BEARISH"):
+                continue
+            if poi.get("proximity") not in ("MUITO PRÓXIMO", "PRÓXIMO"):
+                continue
+            try:
+                bottom = float(poi["bottom"])
+                top = float(poi["top"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            candidates.append({
+                "timeframe": timeframe,
+                "direction": poi["direction"],
+                "bottom": bottom,
+                "top": top,
+                "type": poi.get("type", "POI"),
+                "status": poi.get("status", "N/D"),
+            })
+
+    relations = []
+    for i, first in enumerate(candidates):
+        for second in candidates[i + 1:]:
+            if first["timeframe"] == second["timeframe"]:
+                continue
+            if first["direction"] != second["direction"]:
+                continue
+            overlap_bottom = max(first["bottom"], second["bottom"])
+            overlap_top = min(first["top"], second["top"])
+            if overlap_bottom > overlap_top:
+                continue
+            relations.append(
+                f"{first['timeframe']} e {second['timeframe']} apresentam "
+                f"POIs {first['direction']} sobrepostos entre "
+                f"{overlap_bottom:.4f} e {overlap_top:.4f} "
+                f"({first['type']} / {second['type']}); tratar como região "
+                "de confluência potencial, não como gatilho."
+            )
+            if len(relations) >= 8:
+                return relations
+    return relations
+
+
 def build_hierarchical_context(symbol, analyses):
     lines = [
         f"ATIVO: {symbol}",
@@ -66,7 +228,23 @@ def build_hierarchical_context(symbol, analyses):
             f"TIMEFRAME: {analysis['timeframe']}",
             "=" * 55,
             analysis["agent_context"],
+            "",
+            *build_structural_summary(analysis),
         ])
+
+    lines.append("")
+    lines.append("RELAÇÕES ENTRE TIMEFRAMES:")
+    structural_relations = find_cross_timeframe_poi_overlaps(analyses)
+    if structural_relations:
+        lines.extend(
+            f"RELAÇÃO ENTRE TIMEFRAMES: {relation}"
+            for relation in structural_relations
+        )
+    else:
+        lines.append(
+            "Nenhuma sobreposição direcional de POIs próximos foi detectada "
+            "entre os timeframes analisados."
+        )
 
     return "\n".join(lines)
 
