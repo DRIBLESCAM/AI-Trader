@@ -867,7 +867,7 @@ class Agent:
         situation_text = str(situation or "")
         timeframe_order = ["1D", "4H", "1H", "30m", "15m", "5m"]
         parts = re.split(
-            r"(?im)^TIMEFRAME:\\s*(1D|4H|1H|30m|15m|5m)\\s*$",
+            r"(?im)^TIMEFRAME:\s*(1D|4H|1H|30m|15m|5m)\s*$",
             situation_text
         )
 
@@ -878,15 +878,15 @@ class Agent:
             normalized = self.normalize(section)
 
             bias_match = re.search(
-                r"vies estrutural\\s*:\\s*(bullish|bearish|neutral)",
+                r"vies estrutural\s*:\s*(bullish|bearish|neutral)",
                 normalized
             )
             classification_match = re.search(
-                r"classificacao geral\\s*:\\s*(bullish|bearish|neutral|neutro|mixed|misto)",
+                r"classificacao geral\s*:\s*(bullish|bearish|neutral|neutro|mixed|misto)",
                 normalized
             )
             score_match = re.search(
-                r"score de contexto\\s*:\\s*(-?\\d+(?:\\.\\d+)?)",
+                r"score de contexto\s*:\s*(-?\d+(?:\.\d+)?)",
                 normalized
             )
 
@@ -1025,7 +1025,7 @@ class Agent:
             }
         }
 
-        print(f"\\n{self.name} - LEITURA HIERÁRQUICA:")
+        print(f"\n{self.name} - LEITURA HIERÁRQUICA:")
         for detail in details:
             print(f"- {detail}")
         print(f"{self.name} - CONFLITOS:")
