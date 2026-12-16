@@ -7,7 +7,7 @@ from chart_reader import main as analyze_market
 from market_history import SYMBOLS
 
 
-BTC_TIMEFRAMES = ["1D", "4H", "1H", "15m"]
+BTC_TIMEFRAMES = ["1D", "4H", "1H", "30m", "15m", "5m"]
 
 
 def show_section(title):
