@@ -481,6 +481,7 @@ class Agent:
         cuidados = []
         confirmacoes = []
         invalidacao = []
+        structural_relations = []
 
         lines = [
             line.strip()
