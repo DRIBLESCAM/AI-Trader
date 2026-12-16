@@ -205,7 +205,10 @@ for symbol in SYMBOLS:
 
         for agent in agents:
             with redirect_stdout(io.StringIO()):
-                decision = agent.reason(agent_context)
+                if symbol == "BTCUSDT":
+                    decision = agent.reason_hierarchical(agent_context)
+                else:
+                    decision = agent.reason(agent_context)
 
             print(f"{agent.name}: {decision['conclusion']}")
 
