@@ -805,6 +805,14 @@ class Agent:
                 "Não foram recuperados conceitos específicos da base de conhecimento para esta situação."
             )
 
+        if structural_relations:
+            conclusion += (
+                " Relações estruturais observadas: "
+                + " | ".join(structural_relations[:5])
+                + " Essas relações indicam confluência ou conflito de regiões, "
+                  "não confirmação automática de entrada."
+            )
+
         practice = {
             "agent": self.name,
             "timestamp": datetime.now().astimezone().isoformat(
@@ -851,6 +859,11 @@ class Agent:
         print(f"{self.name} - INVALIDAÇÃO:")
         for item in invalidacao:
             print(f"- {item}")
+
+        if structural_relations:
+            print(f"{self.name} - RELAÇÕES ESTRUTURAIS ENTRE TIMEFRAMES:")
+            for relation in structural_relations[:5]:
+                print(f"- {relation}")
 
         print(f"{self.name} - CONCLUSÃO:")
         print(f"- {conclusion}")
@@ -934,6 +947,10 @@ class Agent:
         aligned_operational = []
         opposing_operational = []
         neutral_operational = []
+        structural_relations = re.findall(
+            r"(?m)^RELAÇÃO ENTRE TIMEFRAMES:\s*(.+)$",
+            situation_text
+        )
 
         for timeframe in available:
             reading = readings[timeframe]
@@ -1018,6 +1035,7 @@ class Agent:
                 "operational_alignment": aligned_operational,
                 "operational_opposition": opposing_operational,
                 "operational_neutral": neutral_operational,
+                "structural_relations": structural_relations,
                 "rule": (
                     "Timeframes maiores definem o contexto; menores refinam "
                     "a leitura e não autorizam entrada isoladamente."
