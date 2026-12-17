@@ -936,6 +936,68 @@ Volume Profile — Procedimento dos Agentes:
 Volume Profile — Relatório e Segurança:
 Informar fonte, tipo de volume, período do perfil, parâmetros relevantes, níveis identificados, localização do preço, reação observada, limitações e cenários alternativos. Não inventar POC, VAH, VAL ou nós de volume quando os dados não estiverem disponíveis. Volume Profile é ferramenta de contexto; não autoriza entrada nem substitui confirmação, invalidação e gestão de risco.
 
+# ESTUDO AVANÇADO — SESSÕES DE MERCADO E COMPORTAMENTO INTRADIÁRIO
+
+Objetivo:
+Analisar como liquidez, participação, volatilidade, volume e estrutura podem variar ao longo do dia. Sessões são referências de contexto e organização temporal, não sinais direcionais nem garantias de movimento. A leitura deve combinar horário, ativo, estrutura, liquidez, volume disponível e comportamento efetivo do preço.
+
+Mercados e Calendários:
+Criptoativos negociados em exchanges spot podem operar continuamente, 24 horas por dia e 7 dias por semana, mas a atividade e a liquidez variam ao longo do dia e entre dias da semana. Forex spot funciona normalmente durante a semana, com horários de negociação distribuídos entre centros financeiros e intervalos de menor atividade no fim de semana. Futuros, ações e outros instrumentos seguem calendários, feriados, pausas e sessões próprias. Identificar o instrumento e a venue antes de classificar uma sessão.
+
+Sessões Principais:
+Usar Ásia, Londres e Nova York como referências amplas de atividade internacional. Cada sessão pode apresentar características diferentes conforme o par, ativo, dia, notícias, feriados e condições de mercado. Não assumir que a sessão asiática sempre consolida, que Londres sempre rompe ou que Nova York sempre reverte. Essas descrições são generalizações que precisam ser verificadas nos dados do ativo analisado.
+
+Fusos Horários e Horário de Verão:
+Nunca fixar horários universais para abertura, fechamento ou sobreposição das sessões. Os horários locais dos centros financeiros podem mudar por horário de verão em datas diferentes; o Brasil também pode ter regras ou fusos distintos conforme a região e o período histórico. Registrar o timestamp original, o fuso de referência e a conversão usada. Se o fuso, a data ou o calendário não forem conhecidos, declarar a incerteza em vez de atribuir o candle a uma sessão com falsa precisão.
+
+Sobreposição Londres–Nova York:
+O período em que Londres e Nova York estão simultaneamente ativas pode concentrar participação e atividade em alguns mercados, especialmente determinados pares de Forex e instrumentos relacionados. A sobreposição não garante maior volatilidade, direção ou oportunidade em todos os ativos. Confirmar com volume, amplitude, spread, deslocamento e comportamento histórico do próprio instrumento.
+
+Abertura, Desenvolvimento e Encerramento:
+Observar a reação do preço no início, durante o desenvolvimento e próximo ao encerramento de cada sessão relevante. Registrar se há expansão de range, continuidade de movimento anterior, consolidação, retorno à área de valor ou aumento de volatilidade. Não presumir que a abertura produzirá rompimento nem que o encerramento provocará reversão. Considerar também a liquidez disponível e o calendário específico do instrumento.
+
+Range da Sessão:
+Quando os dados permitirem, marcar máxima, mínima, abertura e fechamento da sessão, além do range inicial definido pelo método adotado. Informar claramente o intervalo e a regra usada para construí-lo. Comparar a amplitude com sessões anteriores equivalentes e com a volatilidade recente, preferencialmente usando medidas normalizadas. Não comparar ranges de durações diferentes sem ajuste.
+
+Máximas e Mínimas de Sessões:
+Máximas e mínimas de sessões anteriores podem funcionar como referências de liquidez e estrutura. Avaliar se permanecem intactas, foram violadas, capturadas ou rompidas com aceitação. Uma aproximação ou violação não prova a presença de ordens stop nem identifica quem negociou. Relacionar esses níveis aos swings, extremos diário/semanal, ranges, POIs e contexto de timeframe maior.
+
+Transição entre Sessões:
+Na transição entre sessões, observar se o mercado mantém o movimento anterior, perde força, amplia o range ou retorna a regiões previamente negociadas. Uma mudança de sessão pode alterar participação, spread e volatilidade, mas não implica mudança automática de direção. Comparar o comportamento real antes e depois da transição e registrar evidências contrárias à hipótese inicial.
+
+Sessão e Volume:
+Comparar volume e atividade apenas entre períodos compatíveis do mesmo ativo e fonte, considerando duração, dia da semana e características do mercado. Em cripto, a atividade pode variar conforme a sobreposição dos participantes globais, mas os dados de uma exchange não representam necessariamente todo o mercado. Em Forex spot, identificar se a fonte oferece tick volume ou outro dado; não tratá-lo como volume consolidado global. Relacionar o volume ao deslocamento, à localização e à resposta do preço.
+
+Sessão e Volume Profile:
+Perfis de sessão devem usar limites temporais explícitos e consistentes. Registrar se o perfil corresponde à sessão completa, a uma parte dela ou a um range personalizado. Distinguir POC, VAH, VAL, HVNs e LVNs em desenvolvimento dos níveis finais de uma sessão encerrada. Não misturar níveis de sessões diferentes sem identificar o período e a metodologia. A mudança de sessão não invalida automaticamente o perfil anterior.
+
+Notícias e Eventos Programados:
+Verificar, quando houver fonte confiável e atualizada, eventos econômicos, anúncios, indicadores, decisões de bancos centrais, dados de inflação e notícias relevantes para o instrumento. Registrar horário, fuso, evento e fonte. Notícias podem ampliar spread, slippage e volatilidade, provocar gaps ou invalidar estruturas técnicas. Não presumir direção a partir do nome do evento nem inventar calendário quando não houver acesso a dados confiáveis. Se não houver calendário disponível, declarar essa limitação.
+
+Spread, Liquidez e Qualidade de Execução:
+Atividade elevada não significa necessariamente spread baixo ou execução simples. Observar spread, profundidade disponível quando acessível, slippage e qualidade dos dados em cada período. Em horários de baixa participação, feriados, transições ou eventos, a execução pode ficar menos eficiente. Se essas variáveis não estiverem disponíveis, não afirmar que as condições de execução são favoráveis.
+
+Padrões Intradiários — Hipóteses, Não Regras:
+É possível investigar padrões recorrentes como expansão após abertura, captura da máxima ou mínima de uma sessão anterior, retorno ao range, continuidade entre sessões e reversões após falha de rompimento. Cada padrão deve ser tratado como hipótese a testar por ativo, período, timeframe e regime de mercado. Não transformar observações visuais ou exemplos isolados em regras universais. Exigir amostra suficiente, custos, validação fora da amostra e comparação com uma referência simples.
+
+Relação entre Sessões e Timeframes:
+Usar sessões para contextualizar a leitura intradiária sem substituir a estrutura de timeframes maiores. Uma captura de máxima em 5m pode ser apenas uma oscilação dentro de um range de 1H ou 4H. Registrar a sessão e o timeframe do evento, a estrutura maior, a localização do preço e o que confirmaria ou invalidaria a interpretação.
+
+Procedimento dos Agentes — Leitura de Sessão:
+1. Identificar ativo, mercado, exchange ou venue e calendário aplicável.
+2. Confirmar timestamp, fuso horário e eventual ajuste de horário de verão.
+3. Definir a sessão e o intervalo temporal analisado, sem usar horários presumidos.
+4. Marcar abertura, máxima, mínima, fechamento e range quando os dados permitirem.
+5. Comparar atividade, volume, volatilidade e spread com períodos equivalentes do mesmo ativo.
+6. Mapear máximas e mínimas de sessões anteriores e avaliar possíveis violações, capturas ou rompimentos sustentados.
+7. Relacionar os eventos à estrutura maior, liquidez, POIs e Volume Profile.
+8. Verificar eventos programados relevantes somente com fonte e horário confiáveis.
+9. Construir cenários alternativos e indicar evidências pendentes, invalidação e condições para não operar.
+10. Declarar DADOS INSUFICIENTES quando timestamps, histórico, calendário ou métricas necessárias não estiverem disponíveis.
+
+Relatório e Segurança:
+Informar ativo e venue; data; fuso; sessão e intervalo usados; fonte dos dados; níveis da sessão; range e comparação histórica; volume e volatilidade disponíveis; spread ou limitações de execução; eventos relevantes; relação com estrutura e liquidez; cenários e invalidações. Separar fatos observados de interpretações e hipóteses. Não inventar horários, níveis, volume, notícias ou comportamento típico. Sessões ajudam a contextualizar o mercado, mas não constituem gatilho de entrada e não autorizam envio de ordens.
+
 # BLOCO 14 — OPERACIONAL COMPLETO PEDRO PEIXE GRANDE
 # ============================================================
 
