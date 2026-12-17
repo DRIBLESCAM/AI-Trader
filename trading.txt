@@ -998,6 +998,68 @@ Procedimento dos Agentes — Leitura de Sessão:
 Relatório e Segurança:
 Informar ativo e venue; data; fuso; sessão e intervalo usados; fonte dos dados; níveis da sessão; range e comparação histórica; volume e volatilidade disponíveis; spread ou limitações de execução; eventos relevantes; relação com estrutura e liquidez; cenários e invalidações. Separar fatos observados de interpretações e hipóteses. Não inventar horários, níveis, volume, notícias ou comportamento típico. Sessões ajudam a contextualizar o mercado, mas não constituem gatilho de entrada e não autorizam envio de ordens.
 
+# ESTUDO AVANÇADO — QUALIDADE, INTEGRIDADE E LIMITAÇÕES DOS DADOS DE MERCADO
+
+Objetivo:
+Garantir que os agentes só interpretem dados cuja origem, período, estrutura e consistência sejam conhecidos. A qualidade da análise depende da qualidade dos candles e das demais informações recebidas. Dados inválidos, incompletos, desordenados ou desatualizados podem criar estruturas falsas, apagar movimentos reais e contaminar indicadores, POIs, liquidez, Volume Profile e decisões posteriores.
+
+Identificação da Fonte e do Instrumento:
+Registrar exchange ou venue, endpoint ou canal utilizado, categoria do mercado, símbolo, intervalo, moeda-base e moeda de cotação. Para o fluxo atual do projeto, identificar explicitamente Bybit, mercado Spot e os símbolos BTCUSDT, ETHUSDT e SOLUSDT. Não misturar dados Spot com Linear, Inverse, Mark Price ou Index Price como se fossem a mesma série. Se houver troca de fonte, categoria ou instrumento, registrar a mudança e não concatenar séries sem validação.
+
+Estrutura OHLCV:
+Cada candle deve conter, quando fornecidos pela fonte, timestamp de abertura, open, high, low, close, volume e turnover. Preservar os valores originais recebidos e converter tipos de forma controlada. Preços e quantidades devem ser numéricos e finitos; campos ausentes, nulos, textos inesperados, NaN ou infinito devem ser sinalizados. Não substituir silenciosamente valores inválidos por zero ou pelo candle anterior.
+
+Validação Matemática do Candle:
+Verificar se high é maior ou igual a open e close; se low é menor ou igual a open e close; se high é maior ou igual a low; e se preços e volumes são positivos ou não negativos conforme a definição do campo. Um candle que viola essas relações deve ser colocado em quarentena para investigação, não corrigido por suposição. Registrar a quantidade de registros rejeitados e o motivo.
+
+Timestamp, Fuso e Intervalo:
+A API de candles da Bybit utiliza timestamps em milissegundos para startTime. Preservar o timestamp original e convertê-lo explicitamente para UTC em uma representação legível. Não confundir horário de abertura do candle, horário do último negócio, horário de atualização da mensagem e horário de recebimento local. Confirmar que cada timestamp pertence ao intervalo esperado e que a duração corresponde ao timeframe solicitado. Evitar conversões repetidas que possam deslocar candles ou alterar o dia de referência.
+
+Ordenação e Duplicidade:
+A resposta REST de Kline da Bybit é ordenada do candle mais recente para o mais antigo. Antes de cálculos cronológicos, ordenar por timestamp crescente. Detectar timestamps duplicados para o mesmo símbolo, categoria e timeframe. Não contar um candle repetido como novo período. Se registros duplicados apresentarem valores diferentes, comparar origem e momento de atualização, preservar evidências e resolver segundo regra explícita; nunca escolher arbitrariamente.
+
+Lacunas e Continuidade:
+Comparar timestamps consecutivos com a duração esperada do timeframe. Identificar candles ausentes, intervalos inesperados e interrupções de coleta. Distinguir lacuna real na resposta, falha de paginação, indisponibilidade da fonte e períodos sem negociação quando aplicável. Não fabricar candles vazios nem copiar o fechamento anterior para preencher lacunas sem uma política explícita e sem marcar que são dados sintéticos. Uma lacuna pode comprometer indicadores, detecção de swings, FVG, OB, ranges, volume e leitura de sessões.
+
+Candle Aberto e Candle Fechado:
+Um candle em formação pode mudar OHLCV até o encerramento do intervalo. Na resposta REST, o close do candle ainda não encerrado representa o último preço negociado naquele momento, não um fechamento definitivo. No WebSocket público de Kline, o campo confirm indica se o candle foi encerrado. Separar candles confirmados dos provisórios. Para análises históricas e validação de sinais, não tratar candle aberto como fechado nem usar informação que só ficou disponível depois do instante simulado.
+
+Volume e Turnover:
+Interpretar volume conforme a categoria e a unidade documentadas pela fonte. Não assumir que volume e turnover são intercambiáveis. Para Spot, confirmar a unidade retornada pela documentação e pelo endpoint utilizado antes de comparar ativos ou calcular métricas. Não comparar diretamente quantidades de BTC, ETH e SOL como se fossem valores monetários equivalentes. Registrar quando o volume representa apenas a atividade daquela exchange, e não o mercado global. Se a fonte ou unidade não estiver clara, declarar a limitação e não usar o campo para conclusões quantitativas.
+
+Paginação e Cobertura Histórica:
+Quando a consulta exigir mais candles do que o limite por resposta, percorrer as páginas com parâmetros de tempo e limites documentados. Confirmar que as páginas não se sobrepõem de forma incorreta, não deixam intervalos sem cobertura e respeitam o período solicitado. A API V5 de Kline documenta limite máximo de até 1000 registros por consulta. Registrar início, fim, quantidade esperada, quantidade recebida e páginas processadas. Uma resposta bem-sucedida da API não garante, por si só, que todo o intervalo foi coletado.
+
+Atualização, Frescor e Relógios:
+Registrar horário da consulta, horário de recebimento e timestamp mais recente dos dados. Detectar dados atrasados, respostas antigas reutilizadas, falhas de atualização e divergência relevante entre relógio local e horário do servidor. Não declarar que os dados são atuais apenas porque a requisição terminou sem erro. Se a atualização falhar, manter o último conjunto válido identificado como antigo e impedir que seja apresentado como leitura em tempo real.
+
+Erros, Limites e Recuperação:
+Distinguir erro de rede, resposta HTTP não bem-sucedida, erro de aplicação da API, resposta vazia e resposta válida sem dados suficientes. Respeitar limites de requisição documentados. Em falhas temporárias, aplicar tentativas limitadas com espera progressiva, sem criar loops agressivos. Após a recuperação, verificar novamente a continuidade temporal e a integridade do conjunto; não presumir que a requisição repetida recuperou todos os registros perdidos.
+
+Consistência entre Timeframes:
+Se houver candles de 5m, 15m, 1H, 4H e 1D, verificar alinhamento temporal e origem. Candles maiores podem ser comparados com a agregação dos menores somente quando os intervalos, limites e dados de origem forem compatíveis. Não exigir igualdade quando houver diferenças de construção, períodos incompletos ou fontes distintas. Registrar discrepâncias relevantes em vez de ajustar preços ou horários silenciosamente.
+
+Impacto na Análise Técnica:
+Dados ruins podem gerar falsos rompimentos, swings inexistentes, EQH/EQL incorretos, FVGs artificiais, Order Blocks deslocados, ranges errados, Volume Profile distorcido e leituras equivocadas de BOS, CHoCH, Wyckoff e Elliott. Antes de classificar qualquer estrutura, verificar se os candles que a formam passaram pelas validações necessárias. Se a qualidade for insuficiente, reduzir a confiança ou interromper a análise daquele timeframe.
+
+Procedimento Padrão dos Agentes — Validação:
+1. Identificar exchange, categoria, símbolo, timeframe e endpoint/canal.
+2. Registrar período solicitado e timestamps originais.
+3. Validar formato, campos obrigatórios, tipos e valores numéricos.
+4. Validar relações OHLC e unidades de volume/turnover.
+5. Ordenar cronologicamente e detectar duplicidades.
+6. Verificar intervalos ausentes, cobertura e paginação.
+7. Identificar candles abertos e separar dados provisórios dos confirmados.
+8. Verificar frescor, horário de coleta, erros e consistência entre timeframes.
+9. Produzir um relatório de qualidade por ativo e timeframe.
+10. Só liberar o conjunto para análise quando atingir os critérios definidos; caso contrário, declarar DADOS INSUFICIENTES ou DADOS COM ALERTAS e explicar o motivo.
+
+Relatório de Qualidade:
+Informar fonte e categoria; ativo; timeframe; intervalo solicitado e recebido; quantidade de candles; primeiro e último timestamp; candles abertos; duplicidades; lacunas; registros inválidos; erros de coleta; unidade de volume; horário da última atualização; alertas e decisão de liberação. Manter histórico de falhas e correções para auditoria. Não esconder problemas de qualidade em um único indicador agregado.
+
+Regras de Segurança:
+Nunca inventar, interpolar ou corrigir silenciosamente candles. Nunca usar dados futuros em uma decisão histórica. Nunca apresentar dados antigos como atuais. Nunca misturar categorias ou fontes sem identificação. A ausência de dados confiáveis é uma conclusão válida. A validação dos dados precede qualquer análise, avaliação ou decisão operacional e não autoriza, por si só, envio de ordens.
+
 # BLOCO 14 — OPERACIONAL COMPLETO PEDRO PEIXE GRANDE
 # ============================================================
 
