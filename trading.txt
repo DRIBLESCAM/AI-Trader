@@ -331,6 +331,53 @@ O mercado se move entre zonas de premium (caro, acima de 50%) e discount (barato
 Mitigação:
 Quando o preço volta numa região e "mitiga" a ordem pendente. Depois de mitigado, aquele nível perde força.
 
+# LEITURA E MAPEAMENTO DE LIQUIDEZ
+
+Liquidez — Princípio de Leitura:
+Tratar liquidez como uma hipótese sobre regiões onde podem estar concentradas ordens, stops e gatilhos de execução. O gráfico permite identificar níveis potencialmente observados pelo mercado, mas não revela diretamente todas as ordens nem prova a intenção de participantes institucionais. Evitar afirmar que o preço "sempre" busca liquidez.
+
+Liquidez — Topos Nivelados (EQH):
+Dois ou mais topos próximos podem formar uma região de máximas semelhantes (Equal Highs). Essa região pode atrair stops de posições vendidas e ordens de rompimento. Marcar a faixa como zona, não como um preço exato. A proximidade deve ser avaliada considerando volatilidade, timeframe e escala do ativo; não exigir igualdade perfeita.
+
+Liquidez — Fundos Nivelados (EQL):
+Dois ou mais fundos próximos podem formar uma região de mínimas semelhantes (Equal Lows). Essa região pode concentrar stops de posições compradas e ordens de rompimento. Marcar a faixa como zona e avaliar a relevância pelo contexto, repetição dos testes e reação do preço.
+
+Liquidez — Outros Níveis Relevantes:
+Observar máximas e mínimas de swings importantes, extremos de ranges, máxima e mínima do dia anterior, da semana anterior e de sessões relevantes, quando esses dados estiverem disponíveis. Um nível só deve ser considerado relevante quando fizer sentido na estrutura e no timeframe analisado.
+
+Liquidez — Externa e Interna:
+Liquidez externa fica além dos limites relevantes de uma estrutura ou range, como acima da resistência ou abaixo do suporte. Liquidez interna aparece dentro da estrutura, em oscilações e pivôs intermediários. O agente deve identificar a qual estrutura cada nível pertence e evitar misturar níveis de timeframes diferentes.
+
+Liquidez — Qualidade e Hierarquia:
+Priorizar níveis claros, visíveis e coerentes com a estrutura maior. Registrar timeframe, número de testes, distância do preço atual, contexto de tendência e se o nível já foi atravessado. Não classificar todo topo ou fundo como liquidez igualmente importante.
+
+Liquidez — Sweep ou Captura:
+Uma possível captura ocorre quando o preço atravessa uma região de liquidez e depois retorna para dentro dela ou demonstra rejeição. Registrar a extensão da violação, o fechamento do candle e a reação seguinte. Um pavio isolado não prova captura; o preço pode estar iniciando um rompimento legítimo.
+
+Liquidez — Captura versus Rompimento:
+Distinguir uma violação que falha em sustentar o preço além do nível de um rompimento com aceitação e continuidade. Avaliar fechamentos, deslocamento, retestes e comportamento posterior. Não decidir apenas pela presença de um pavio acima de um topo ou abaixo de um fundo.
+
+Liquidez — Deslocamento após Captura:
+Depois de uma possível captura, procurar reação compatível com a hipótese: deslocamento, perda de força do movimento anterior, quebra de estrutura relevante e, quando aplicável, reteste. A captura isolada não é gatilho de entrada nem confirma reversão.
+
+Liquidez — Contexto e Direção:
+Uma captura acima de máximas pode anteceder reversão, continuação ou apenas volatilidade; o mesmo vale para captura abaixo de mínimas. Interpretar o evento junto da tendência maior, localização no range, força dos movimentos, POIs e confirmação nos timeframes menores.
+
+Liquidez — Nível já Consumido:
+Se o preço já atravessou claramente uma região, registrar que a liquidez potencial daquele nível pode ter sido parcialmente ou totalmente consumida. Não tratar o nível antigo como intacto sem evidência de novas ordens ou de uma nova estrutura.
+
+Liquidez — Procedimento dos Agentes:
+1. Identificar a estrutura e o timeframe de referência.
+2. Marcar EQH, EQL, swings e extremos relevantes como faixas.
+3. Classificar os níveis como internos ou externos e ordenar por relevância.
+4. Verificar se o preço está se aproximando, testando, atravessando ou aceitando além do nível.
+5. Após a violação, avaliar fechamento, reação, deslocamento e possível quebra estrutural.
+6. Registrar cenários alternativos e o que invalidaria cada hipótese.
+7. Não transformar a identificação de liquidez, por si só, em ordem de compra ou venda.
+
+Liquidez — Dados e Limitações:
+Se o histórico não incluir candles suficientes, máximas/mínimas de sessão ou dados necessários, declarar a limitação. Não inventar níveis, não afirmar que existem stops observáveis e não atribuir a captura a participantes específicos sem dados que sustentem essa conclusão.
+
 
 # ============================================================
 # BLOCO 10 — METODOLOGIA SILVEIRA
