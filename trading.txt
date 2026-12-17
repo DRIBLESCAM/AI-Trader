@@ -508,19 +508,19 @@ Pedro usa muito backtest visual: pega um cenário passado, marca as zonas, mostr
 # ============================================================
 
 Ineficiência (FVG) — Silveira:
-Quando o preço se move muito rápido e deixa um GAP, isso é uma INEFICIÊNCIA. O mercado SEMPRE volta pra preencher.
+Movimento rápido pode deixar um desequilíbrio representado por FVG. O preço pode retornar à região, mas o preenchimento não é obrigatório nem garantido.
 
-Gap como Zona de Entrada (Silveira):
-A ineficiência é uma zona de entrada de alta precisão.
+Gap como Zona de Interesse (Silveira):
+Uma ineficiência pode ser uma região de interesse quando está bem localizada e alinhada ao contexto. Não é entrada automática nem possui precisão garantida.
 
 Breaker Block + FVG (Silveira):
-Breaker Block (Order Block rompido) + FVG (ineficiência) na MESMA REGIÃO. Zona de altíssima precisão.
+A sobreposição de um Breaker Block e um FVG pode formar uma confluência. Avaliar a origem, a validade, o contexto e a reação do preço; a sobreposição não garante resultado.
 
 Fibonacci na Ineficiência (Silveira):
 Quando o preço volta pra preencher uma ineficiência, traça Fibonacci na perna do gap. Entrada na retração de 50% ou 61.8%.
 
-Preço SEMPRE Volta na Ineficiência (Silveira):
-Regra de ouro: o preço SEMPRE volta pra preencher ineficiências.
+Preço e Ineficiência (Silveira):
+O preço pode revisitar uma ineficiência, mas também pode continuar sem preenchê-la. Não projetar retorno obrigatório.
 
 # ESTUDO AVANÇADO — POI, FVG, IFVG, BPR E TROCA DE POLARIDADE
 
