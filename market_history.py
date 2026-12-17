@@ -6,6 +6,8 @@ from pathlib import Path
 import pandas as pd
 from pybit.unified_trading import HTTP
 
+from data_validation import validate_candles
+
 
 # ==========================================
 # CONFIGURAÇÕES
@@ -104,13 +106,7 @@ def get_historical_candles(symbol, interval):
     if df.empty:
         return df
 
-    df = (
-        df.drop_duplicates(subset="timestamp")
-        .sort_values("timestamp")
-        .set_index("timestamp")
-    )
-
-    return df
+    return df.set_index("timestamp")
 
 
 # ==========================================
@@ -208,6 +204,18 @@ def main():
                     )
                     continue
 
+                df, quality = validate_candles(df, timeframe)
+
+                print(
+                    f"Qualidade {symbol} {timeframe}: "
+                    f"{quality['status']} | "
+                    f"{quality['candles_validated']} candles | "
+                    f"{quality['gap_count']} intervalo(s) com lacunas"
+                )
+
+                for warning in quality["warnings"]:
+                    print(f"AVISO: {warning}")
+
                 collected[timeframe] = df
 
                 save_candles(
@@ -228,6 +236,18 @@ def main():
                 )
 
                 if not df_2m.empty:
+                    df_2m, quality = validate_candles(df_2m, "2m")
+
+                    print(
+                        f"Qualidade {symbol} 2m: "
+                        f"{quality['status']} | "
+                        f"{quality['candles_validated']} candles | "
+                        f"{quality['gap_count']} intervalo(s) com lacunas"
+                    )
+
+                    for warning in quality["warnings"]:
+                        print(f"AVISO: {warning}")
+
                     save_candles(
                         symbol,
                         "2m",
