@@ -743,6 +743,69 @@ Regra de Segurança — Força:
 Nenhum candle, volume, FVG, sequência de pernadas ou sinal isolado confirma entrada, exaustão ou reversão. A leitura de força é uma camada de contexto e confirmação, integrada à estrutura, liquidez, localização, invalidação e gestão de risco. Se os dados forem insuficientes, declarar a incerteza e não forçar uma conclusão.
 
 
+# ESTUDO AVANÇADO — LEITURA DE RANGES E LOCALIZAÇÃO DO PREÇO
+
+Range — Definição:
+Range é uma faixa em que o preço oscila entre limites de referência sem desenvolver, naquele intervalo, uma sequência direcional suficientemente clara. Identificar um range exige observar reações repetidas e limites reconhecíveis; duas oscilações isoladas não bastam.
+
+Range — Limites:
+Marcar a região superior e inferior a partir dos pivôs e reações relevantes. Tratar os limites como zonas, considerando pavios, fechamentos, volatilidade e pequenas violações. Não ajustar os limites retrospectivamente só para fazer o preço caber no range.
+
+Range — Equilíbrio e Ausência de Direção:
+Dentro de um range, compradores e vendedores alternam o controle e o preço pode retornar várias vezes à região central. Não presumir que toda lateralização seja acumulação ou distribuição de Wyckoff. Quando não houver evidência suficiente para uma classificação, registrar apenas RANGE ou CONSOLIDAÇÃO.
+
+Range — Posição do Preço:
+Informar se o preço está próximo da parte superior, da parte inferior ou da região central do range. Essa localização descreve onde o preço está; não determina, sozinha, se deve comprar ou vender.
+
+Range — Região Superior:
+Próximo ao limite superior, avaliar a reação dos vendedores, a força dos avanços compradores, a existência de máximas relevantes e o risco de rompimento. A região pode funcionar como resistência, ser atravessada ou sofrer uma captura de liquidez. Não vender automaticamente por estar no topo.
+
+Range — Região Inferior:
+Próximo ao limite inferior, avaliar a reação dos compradores, a força dos avanços vendedores, a existência de mínimas relevantes e o risco de rompimento. A região pode funcionar como suporte, ser atravessada ou sofrer uma captura de liquidez. Não comprar automaticamente por estar no fundo.
+
+Range — Região Central:
+A região central costuma oferecer menor clareza de localização em relação aos extremos e pode apresentar oscilações em ambas as direções. Se não houver vantagem estrutural, liquidez relevante ou gatilho claro, considerar a possibilidade de não operar. Não tratar o centro como uma proibição universal.
+
+Range — Premium, Discount e Ponto Médio:
+O ponto médio divide matematicamente a faixa de referência em duas metades. Premium e discount descrevem a posição relativa do preço dentro dessa faixa, não o valor justo do ativo nem uma previsão de reversão. O agente deve declarar qual range e quais extremos usou para calcular o ponto médio. Não misturar ranges de timeframes diferentes nem aplicar o nível de 50% sem uma faixa válida e identificada.
+
+Range — Escolha da Faixa de Referência:
+Priorizar uma estrutura visível e relevante para o contexto analisado. Registrar timeframe, início, limite superior, limite inferior e ponto médio, quando calculável. Se houver ranges aninhados, distinguir a faixa externa da consolidação interna e explicar a qual delas cada conclusão se refere.
+
+Range — Liquidez Interna e Externa:
+Liquidez externa está além dos limites da faixa escolhida; liquidez interna está entre esses limites, em pivôs e oscilações intermediárias. Um movimento até a liquidez interna não significa que o preço necessariamente buscará a externa. Avaliar a sequência e a reação em cada nível.
+
+Range — Testes e Qualidade dos Limites:
+Contar e descrever os testes sem assumir que mais testes sempre fortalecem ou enfraquecem um limite. Observar profundidade das penetrações, qualidade das rejeições, fechamentos, tempo entre testes e progresso obtido por compradores e vendedores. Registrar quando os limites forem imprecisos.
+
+Range — Compressão e Expansão:
+Aproximação progressiva dos pivôs pode indicar compressão, mas não determina a direção da saída. A expansão para fora do range precisa ser avaliada pela amplitude, fechamento, deslocamento, continuidade e possível reteste. Não antecipar a direção apenas pela forma visual da consolidação.
+
+Range — Rompimento e Aceitação:
+Distinguir uma violação breve de um rompimento que consegue permanecer e desenvolver preço além do limite. Avaliar fechamento, distância, força, reteste e comportamento posterior. Um candle isolado fora da faixa não confirma, por si só, aceitação ou continuidade.
+
+Range — Falso Rompimento e Retorno:
+Quando o preço ultrapassa um limite e retorna, registrar a ocorrência como possível falso rompimento ou captura, sem concluir automaticamente que haverá movimento até o extremo oposto. Procurar reação, deslocamento e confirmação estrutural; manter cenários alternativos enquanto houver ambiguidade.
+
+Range — Relação com Tendência Maior:
+Uma consolidação pode ser pausa de uma tendência, possível reversão, reacumulação, redistribuição ou apenas equilíbrio temporário. Usar a estrutura de timeframe superior para contextualizar a faixa, mas não forçar alinhamento. Um range menor pode existir dentro de uma tendência maior sem invalidá-la.
+
+Range — Invalidação e Atualização:
+Se o preço romper e aceitar além de um limite, reavaliar se o range continua válido, se está em expansão ou se uma nova estrutura está se formando. Se os limites deixarem de explicar o comportamento recente, encerrar a classificação antiga e marcar uma nova faixa com dados disponíveis naquele momento.
+
+Range — Procedimento dos Agentes:
+1. Identificar o timeframe e a estrutura maior antes de delimitar a faixa.
+2. Marcar limites superior e inferior com base em reações observáveis.
+3. Registrar ponto médio e posição atual do preço, quando a faixa for suficientemente definida.
+4. Separar ranges externos e internos e identificar liquidez interna e externa.
+5. Avaliar força, qualidade e repetição dos testes em cada extremo.
+6. Classificar o comportamento atual como aproximação, teste, violação, possível rompimento, aceitação ou retorno ao range.
+7. Formular cenários alternativos, gatilhos de confirmação e condições de invalidação.
+8. Se a localização ou a confirmação não oferecer clareza suficiente, declarar SEM SETUP CONFIRMADO.
+
+Range — Relatório e Segurança:
+O relatório deve apresentar os limites, timeframe, ponto médio quando aplicável, localização do preço, níveis de liquidez relevantes, comportamento dos testes, cenário principal, alternativa e invalidação. Premium não significa venda obrigatória; discount não significa compra obrigatória; topo e fundo de range não são gatilhos automáticos. A leitura do range orienta o contexto e não autoriza uma ordem.
+
 # BLOCO 14 — OPERACIONAL COMPLETO PEDRO PEIXE GRANDE
 # ============================================================
 
