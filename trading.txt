@@ -595,6 +595,42 @@ Nenhum POI, FVG, IFVG, BPR ou troca de polaridade é, isoladamente, garantia de 
 
 
 # ============================================================
+
+# ESTUDO AVANÇADO — OTE COMO GATILHO DE CONFIRMAÇÃO (PEDRO)
+
+OTE — Escopo da Metodologia:
+Neste estudo, OTE é o gatilho apresentado por Pedro Peixe Grande no exemplo analisado. A descrição disponível não representa necessariamente todas as versões do conceito OTE usadas no mercado. Não presumir regras adicionais que não foram demonstradas nem tratar este procedimento como padrão universal.
+
+OTE — Relação com o POI:
+Primeiro identificar uma região de demanda ou oferta relevante no contexto maior e refiná-la em um timeframe menor, como no exemplo de uma demanda marcada em 5m. O OTE não substitui a análise da origem, localização, liquidez, estrutura, validade ou possível mitigação do POI. A região define onde observar; não determina sozinha a entrada.
+
+OTE — Sequência de Confirmação (Exemplo de Compra):
+1. Identificar uma demanda válida e contextualizada no timeframe de análise, como 5m no exemplo.
+2. Aguardar o preço retornar e testar a região. O simples toque não confirma a compra.
+3. Observar o comportamento no timeframe de gatilho, apresentado como 15m no exemplo.
+4. Aguardar a formação de um candle de alta e seu fechamento efetivo como candle comprador; não antecipar a confirmação antes do fechamento.
+5. Usar a parte inferior desse candle, conforme a explicação apresentada por Pedro, para delimitar a zona OTE de possível entrada.
+6. Avaliar se o preço retorna à zona OTE e se a hipótese de compra continua válida. Não presumir execução automática apenas porque o preço alcançou a faixa.
+
+OTE — Stop, Alvo e Risco:
+No exemplo estudado, o stop fica abaixo da região de demanda e a relação risco/retorno pretendida é aproximadamente 2:1. Isso é uma referência do exemplo, não uma garantia nem uma proporção obrigatória. O agente deve calcular a distância real até o ponto de invalidação, o tamanho da posição e o alvo tecnicamente justificável. Se o stop necessário, o alvo disponível ou o risco não forem adequados, descartar a operação.
+
+OTE — Direção de Venda:
+Não inventar uma regra espelhada de venda com base apenas no exemplo de compra. Até haver material suficiente da metodologia de Pedro sobre vendas, registrar a aplicação vendida como não documentada e não afirmar que a sequência é simétrica.
+
+OTE — Timeframes e Limites:
+Pedro apresentou o gatilho no 15m ou acima, com o POI refinado em 5m no exemplo. Registrar essa preferência como característica da metodologia apresentada, não como lei universal do mercado. Os timeframes podem mudar conforme ativo, volatilidade e contexto; qualquer adaptação precisa ser testada e documentada.
+
+OTE — Falhas e Invalidação:
+A hipótese perde validade se a demanda for rompida de forma relevante, se o preço aceitar abaixo da região, se a estrutura que sustentava o cenário for invalidada ou se o candle usado como referência deixar de representar uma confirmação compradora. Se não houver candle de confirmação fechado, não existe gatilho OTE confirmado segundo este exemplo. O agente deve aguardar, atualizar o cenário ou declarar que não há operação.
+
+OTE — Relatório dos Agentes:
+Registrar o POI e seu timeframe; timeframe do gatilho; reação no teste; candle de confirmação e estado de fechamento; limites da zona OTE; localização do stop e condição de invalidação; alvo e relação risco/retorno estimada; evidências contrárias; e motivo para operar, aguardar ou descartar. Distinguir claramente fato observado, interpretação e condição ainda pendente.
+
+OTE — Regra de Segurança:
+OTE é uma técnica de refinamento e gatilho dentro de um contexto previamente analisado. Não substitui leitura macro, liquidez, estrutura, qualidade do POI, confirmação, invalidação ou gestão de risco. Não prometer precisão, taxa de acerto ou resultado com base em um exemplo isolado.
+
+
 # BLOCO 14 — OPERACIONAL COMPLETO PEDRO PEIXE GRANDE
 # ============================================================
 
