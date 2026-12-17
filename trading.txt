@@ -690,6 +690,59 @@ Regra de Segurança — Estrutura:
 BOS não garante continuação. CHoCH não garante reversão. Pavio, fechamento, deslocamento e reteste são evidências que devem ser avaliadas em conjunto, conforme o método e o timeframe. Nenhum evento estrutural isolado autoriza entrada sem contexto, invalidação definida e gestão de risco.
 
 
+# ESTUDO AVANÇADO — LEITURA DE FORÇA, FRAQUEZA E QUALIDADE DO MOVIMENTO
+
+Princípio — Força é Comportamento, Não Aparência:
+A força de um movimento não deve ser definida apenas pelo tamanho de um candle ou pela cor de uma sequência. Avaliar o deslocamento produzido, o tempo necessário, a continuidade, a qualidade dos fechamentos, a reação contrária e o contexto estrutural. Um candle grande pode representar impulso, volatilidade ou exaustão; sua interpretação depende do que ocorreu antes e do que acontece depois.
+
+Amplitude e Progresso:
+Medir quanto o preço avançou entre pontos relevantes e comparar movimentos recentes do mesmo ativo e timeframe. Observar se os impulsos estão ampliando, mantendo ou reduzindo sua amplitude; se conseguem superar swings relevantes; e se o preço progride com eficiência ou percorre muito esforço para pouco resultado. Evitar comparar amplitudes brutas entre ativos ou timeframes diferentes sem normalização adequada.
+
+Velocidade e Duração:
+Observar quantas barras e quanto tempo o preço levou para percorrer determinada distância. Um deslocamento rápido e consistente pode indicar dominância momentânea; um avanço lento, interrompido e sobreposto pode indicar dificuldade de progressão. Velocidade isolada não confirma direção futura e deve ser comparada com o comportamento habitual do ativo naquele timeframe.
+
+Corpo, Pavios e Fechamento:
+Avaliar o tamanho do corpo em relação à amplitude total do candle, a proporção dos pavios e a posição do fechamento. Corpos relativamente amplos e fechamentos próximos do extremo podem indicar pressão direcional naquele período. Pavios contrários podem indicar rejeição ou disputa, mas não provam, sozinhos, absorção ou reversão. Comparar candles consecutivos e observar se a pressão se mantém ou desaparece.
+
+Continuidade e Sobreposição:
+Verificar se os candles avançam na direção do movimento ou se frequentemente se sobrepõem, devolvem progresso e alternam de direção. Uma sequência com avanço consistente e poucas devoluções pode ter melhor qualidade direcional que outra com amplitude aparente semelhante, mas muito overlap. Não exigir candles perfeitos: pausas e pequenas sobreposições podem ocorrer em movimentos saudáveis.
+
+Impulso versus Correção:
+Comparar impulsos e correções dentro do mesmo grau e contexto. Observar amplitude, duração, velocidade, profundidade do recuo, sobreposição e capacidade de retomar a direção anterior. Impulsos relativamente fortes acompanhados de correções mais lentas ou rasas podem favorecer a hipótese de continuidade. Correções profundas, rápidas e com deslocamento contrário relevante podem enfraquecê-la. Essa comparação é contextual, não uma regra automática de entrada ou reversão.
+
+Pernadas e Perda Progressiva de Força:
+Comparar cada pernada com as anteriores: distância percorrida, tempo, qualidade dos fechamentos, continuidade e capacidade de renovar extremos. Pernadas progressivamente menores ou mais lentas podem indicar perda de eficiência do movimento, especialmente quando acompanhadas de rejeição ou falha em renovar extremos. Uma redução isolada não confirma exaustão nem reversão; o agente deve procurar evidências adicionais e identificar o nível cuja quebra alteraria a leitura.
+
+Esforço versus Resultado — Wyckoff:
+Quando houver dados de volume confiáveis, comparar a atividade negociada com o deslocamento produzido e com a reação posterior. Volume elevado com pouco progresso pode ser compatível com absorção, equilíbrio ou forte oposição; volume menor com progresso amplo pode indicar menor resistência naquele trecho. Volume não revela sozinho quem está comprando ou vendendo, e diferenças entre ativos, sessões e mercados devem ser consideradas. Se o volume não estiver disponível ou não for comparável, declarar essa limitação em vez de inventar uma leitura.
+
+Deslocamento e Desequilíbrio:
+Após uma região importante, avaliar se houve deslocamento claro, avanço em relação às barras anteriores, quebra estrutural relevante e eventual formação de FVG. Esses elementos podem reforçar a leitura de força quando aparecem em conjunto e no contexto correto. FVG ou candle extenso isolado não prova participação institucional nem garante continuidade.
+
+Força no Contexto da Estrutura:
+A força deve ser interpretada em relação à tendência, ao range, à liquidez, ao POI e ao timeframe maior. Um impulso comprador no timeframe menor pode ser apenas uma correção dentro de uma estrutura maior de baixa; um impulso vendedor no menor pode ser apenas uma correção dentro de uma tendência maior de alta. Identificar se a força observada é interna ou externa e explicar sua relevância para o cenário.
+
+Força, Exaustão e Reversão — Não Confundir:
+Perda de força significa que o movimento está produzindo menos progresso ou apresenta menor qualidade; não significa que o lado oposto já assumiu o controle. Exaustão é uma hipótese que exige contexto e evidências adicionais. Para considerar mudança estrutural, procurar reação, quebra de swing relevante, deslocamento coerente, aceitação e, quando aplicável, reteste. O preço também pode pausar, consolidar e retomar a direção original.
+
+Comparação Justa:
+Comparar movimentos do mesmo ativo, timeframe e condições de mercado sempre que possível. Quando comparar timeframes ou ativos diferentes, normalizar medidas de amplitude e volatilidade, por exemplo usando ATR ou outra referência consistente disponível. Não usar limites universais de tamanho de candle, volume, duração ou retração para todos os mercados.
+
+Procedimento de Leitura dos Agentes:
+1. Identificar o ativo, timeframe, grau estrutural e contexto (tendência, correção ou range).
+2. Delimitar o movimento e os swings que serão comparados, sem escolher pontos arbitrários.
+3. Comparar amplitude, duração, velocidade e progresso produzido.
+4. Avaliar corpos, pavios, posição dos fechamentos, continuidade e sobreposição.
+5. Comparar impulso e correção, incluindo profundidade e qualidade das pernadas.
+6. Quando houver volume adequado, avaliar esforço versus resultado e declarar limitações dos dados.
+7. Relacionar a leitura a liquidez, POIs, BOS/CHoCH e timeframes maiores.
+8. Descrever evidências favoráveis e contrárias, cenário alternativo e o que invalidaria a hipótese.
+9. Classificar a força como relativa ao contexto (por exemplo: forte, moderada, fraca ou inconclusiva), justificando a classificação com observações concretas; não atribuir porcentagens sem validação estatística.
+
+Regra de Segurança — Força:
+Nenhum candle, volume, FVG, sequência de pernadas ou sinal isolado confirma entrada, exaustão ou reversão. A leitura de força é uma camada de contexto e confirmação, integrada à estrutura, liquidez, localização, invalidação e gestão de risco. Se os dados forem insuficientes, declarar a incerteza e não forçar uma conclusão.
+
+
 # BLOCO 14 — OPERACIONAL COMPLETO PEDRO PEIXE GRANDE
 # ============================================================
 
