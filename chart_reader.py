@@ -4,6 +4,8 @@ import webbrowser
 import pandas as pd
 import plotly.graph_objects as go
 
+from data_validation import validate_candles
+
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data" / "market_history"
@@ -71,7 +73,7 @@ def load_candles(symbol=SYMBOL, timeframe=TIMEFRAME):
 
     df = df.rename(columns=rename)
 
-    required = ["timestamp", "open", "high", "low", "close"]
+    required = ["timestamp", "open", "high", "low", "close", "volume"]
     missing = [col for col in required if col not in df.columns]
 
     if missing:
@@ -79,9 +81,6 @@ def load_candles(symbol=SYMBOL, timeframe=TIMEFRAME):
             f"Colunas ausentes: {missing}. "
             f"Encontradas: {list(df.columns)}"
         )
-
-    if "volume" not in df.columns:
-        df["volume"] = 0
 
     if pd.api.types.is_numeric_dtype(df["timestamp"]):
         df["timestamp"] = pd.to_datetime(
@@ -95,10 +94,9 @@ def load_candles(symbol=SYMBOL, timeframe=TIMEFRAME):
     for col in ["open", "high", "low", "close", "volume"]:
         df[col] = pd.to_numeric(df[col], errors="coerce")
 
-    df = df.dropna(subset=required)
-    df = df.sort_values("timestamp")
-    df = df.drop_duplicates(subset="timestamp")
+    df, quality = validate_candles(df, timeframe)
     df = df.reset_index(drop=True)
+    df.attrs["data_quality"] = quality
 
     return df
 
@@ -4009,6 +4007,7 @@ def plot_structure(
 
 def main(symbol=SYMBOL, timeframe=TIMEFRAME, show_chart=True):
     df = load_candles(symbol, timeframe)
+    data_quality = df.attrs.get("data_quality", {})
     df = calculate_atr(df)
 
     # ESTRUTURA EXTERNA
@@ -4131,6 +4130,15 @@ def main(symbol=SYMBOL, timeframe=TIMEFRAME, show_chart=True):
         f"{wyckoff['confidence']}%"
     )
 
+    agent_context_lines.append(
+        "Qualidade dos dados: "
+        f"{data_quality.get('status', 'NÃO INFORMADA')} | "
+        f"{data_quality.get('candles_validated', 0)} candles validados | "
+        f"{data_quality.get('gap_count', 0)} intervalo(s) com lacunas."
+    )
+    for warning in data_quality.get("warnings", []):
+        agent_context_lines.append(f"AVISO DE DADOS: {warning}")
+
     agent_context_lines.append("Evidências do contexto:")
     agent_context_lines.extend(
         f"- {item}" for item in context_analysis["evidence"]
@@ -4158,6 +4166,7 @@ def main(symbol=SYMBOL, timeframe=TIMEFRAME, show_chart=True):
         "timeframe": timeframe,
         "analyzed_at": str(latest_candle["timestamp"]),
         "current_price": float(latest_candle["close"]),
+        "data_quality": data_quality,
         "candles": df,
         "external_structure": {
             "raw_swings": raw_swings,
