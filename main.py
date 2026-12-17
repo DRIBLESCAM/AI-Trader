@@ -12,7 +12,7 @@ BTC_TIMEFRAMES = ["1D", "4H", "1H", "30m", "15m", "5m"]
 
 
 # ============================================================
-# PRÉ--VALIDAÇÃO DOS DADOS DE MERCADO
+# PRÉ-VALIDAÇÃO DOS DADOS DE MERCADO
 # ============================================================
 
 REQUIRED_TIMEFRAMES = {
@@ -35,7 +35,7 @@ def validate_market_data():
         "A coleta histórica é executada separadamente por "
         "'python market_history.py'."
     )
-    print("Conferindo os arquivos necessários para todos os ativos...\\n")
+    print("Conferindo os arquivos necessários para todos os ativos...\n")
 
     failures = []
 
@@ -58,18 +58,19 @@ def validate_market_data():
                 print(f"FALHA: {symbol} | {timeframe} | {error}")
 
     if failures:
-        details = "\\n".join(f"- {item}" for item in failures)
+        details = "\n".join(f"- {item}" for item in failures)
         raise SystemExit(
-            "\\nDADOS DE MERCADO NÃO LIBERADOS. "
-            "Nenhuma avaliação ou análise dos agentes foi iniciada.\\n"
-            f"{details}\\n\\n"
+            "\nDADOS DE MERCADO NÃO LIBERADOS. "
+            "Nenhuma avaliação ou análise dos agentes foi iniciada.\n"
+            f"{details}\n\n"
             "Próximo passo: execute 'python market_history.py' "
             "para coletar e validar os históricos; depois execute "
             "'python main.py' novamente."
         )
 
-    print("\\nTodos os arquivos necessários foram validados.")
-    print("Liberando a inicialização dos agentes.\\n")
+    print("\nTodos os arquivos necessários foram validados.")
+    print("Liberando a inicialização dos agentes.\n")
+
 
 def show_section(title):
     print("\n" + "=" * 55)
