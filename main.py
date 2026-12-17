@@ -10,6 +10,67 @@ from market_history import SYMBOLS
 BTC_TIMEFRAMES = ["1D", "4H", "1H", "30m", "15m", "5m"]
 
 
+
+# ============================================================
+# PRÉ--VALIDAÇÃO DOS DADOS DE MERCADO
+# ============================================================
+
+REQUIRED_TIMEFRAMES = {
+    "BTCUSDT": BTC_TIMEFRAMES,
+    "ETHUSDT": ["1D"],
+    "SOLUSDT": ["1D"],
+}
+
+
+def validate_market_data():
+    """
+    Confirma que todos os históricos necessários existem e estão válidos
+    antes de iniciar avaliação, cenários ou análises dos agentes.
+    A coleta permanece uma etapa explícita e separada.
+    """
+    from chart_reader import load_candles
+
+    show_section("VALIDAÇÃO DOS DADOS DE MERCADO")
+    print(
+        "A coleta histórica é executada separadamente por "
+        "'python market_history.py'."
+    )
+    print("Conferindo os arquivos necessários para todos os ativos...\\n")
+
+    failures = []
+
+    for symbol, timeframes in REQUIRED_TIMEFRAMES.items():
+        for timeframe in timeframes:
+            try:
+                df = load_candles(symbol, timeframe)
+                quality = df.attrs.get("data_quality", {})
+                print(
+                    f"{symbol} | {timeframe}: "
+                    f"{quality.get('status', 'VALIDADO')} | "
+                    f"{quality.get('candles_validated', len(df))} candles"
+                )
+                for warning in quality.get("warnings", []):
+                    print(f"AVISO: {warning}")
+            except Exception as error:
+                failures.append(
+                    f"{symbol} {timeframe}: {error}"
+                )
+                print(f"FALHA: {symbol} | {timeframe} | {error}")
+
+    if failures:
+        details = "\\n".join(f"- {item}" for item in failures)
+        raise SystemExit(
+            "\\nDADOS DE MERCADO NÃO LIBERADOS. "
+            "Nenhuma avaliação ou análise dos agentes foi iniciada.\\n"
+            f"{details}\\n\\n"
+            "Próximo passo: execute 'python market_history.py' "
+            "para coletar e validar os históricos; depois execute "
+            "'python main.py' novamente."
+        )
+
+    print("\\nTodos os arquivos necessários foram validados.")
+    print("Liberando a inicialização dos agentes.\\n")
+
 def show_section(title):
     print("\n" + "=" * 55)
     print(f"{title:^55}")
@@ -252,6 +313,8 @@ def build_hierarchical_context(symbol, analyses):
 # ============================================================
 # INICIALIZAÇÃO
 # ============================================================
+
+validate_market_data()
 
 show_section("AI-TRADER")
 
