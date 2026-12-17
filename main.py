@@ -380,8 +380,9 @@ for symbol in SYMBOLS:
             agent_context = analyses[0]["agent_context"]
 
         print("\nDECISÕES DOS AGENTES:")
+        structural_relations = []
 
-        for agent in agents:
+        for index, agent in enumerate(agents):
             with redirect_stdout(io.StringIO()):
                 if symbol == "BTCUSDT":
                     decision = agent.reason_hierarchical(agent_context)
@@ -389,6 +390,22 @@ for symbol in SYMBOLS:
                     decision = agent.reason(agent_context)
 
             print(f"{agent.name}: {decision['conclusion']}")
+
+            if symbol == "BTCUSDT" and index == 0:
+                structural_relations = decision.get("analysis", {}).get(
+                    "structural_relations", []
+                )
+
+        if symbol == "BTCUSDT":
+            print("\\nRELAÇÕES ESTRUTURAIS ENTRE TIMEFRAMES:")
+            if structural_relations:
+                for relation in structural_relations:
+                    print(f"- {relation}")
+            else:
+                print(
+                    "- Nenhuma sobreposição direcional de POIs próximos "
+                    "foi detectada entre os timeframes analisados."
+                )
 
     except FileNotFoundError as error:
         print(f"Dados históricos ausentes para {symbol}: {error}")
