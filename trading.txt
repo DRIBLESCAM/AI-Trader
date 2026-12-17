@@ -806,6 +806,69 @@ Range — Procedimento dos Agentes:
 Range — Relatório e Segurança:
 O relatório deve apresentar os limites, timeframe, ponto médio quando aplicável, localização do preço, níveis de liquidez relevantes, comportamento dos testes, cenário principal, alternativa e invalidação. Premium não significa venda obrigatória; discount não significa compra obrigatória; topo e fundo de range não são gatilhos automáticos. A leitura do range orienta o contexto e não autoriza uma ordem.
 
+# ESTUDO AVANÇADO — GESTÃO DE RISCO, EXPECTATIVA E CUSTOS
+
+Risco — Princípio Central:
+A qualidade de uma análise não elimina a possibilidade de perda. Toda hipótese operacional deve ter um ponto de invalidação, risco financeiro estimado e condições claras para ser descartada. Preservar capital tem prioridade sobre tentar participar de todo movimento.
+
+Risco por Operação:
+Definir previamente quanto do patrimônio pode ser perdido caso o stop seja executado. O percentual adequado depende da estratégia, da volatilidade, do instrumento, dos custos e dos limites definidos pelo usuário. Não assumir que 1% ou 2% seja apropriado para todos os casos.
+
+Risco Monetário e Tamanho da Posição:
+Calcular o tamanho da posição a partir do valor máximo que se aceita perder e da distância entre a entrada e o stop, incluindo multiplicador do contrato e especificações do instrumento. Fórmula conceitual: tamanho da posição = risco monetário permitido / perda estimada por unidade até o stop. Ajustar o cálculo para taxas, spread, slippage, funding, valor do ponto e regras do mercado. Se as especificações não estiverem disponíveis, não inventar o tamanho.
+
+Stop — Invalidação Técnica:
+O stop deve ficar além do nível cuja violação invalida a hipótese, considerando a estrutura e a volatilidade. Não aproximar artificialmente o stop apenas para melhorar a relação risco/retorno. Se a distância técnica exigir risco excessivo, reduzir a posição ou descartar o cenário.
+
+Risco/Retorno Planejado:
+Comparar a perda potencial até o stop com o ganho potencial até um alvo justificável pela estrutura. A relação planejada não garante que o alvo será atingido nem informa, sozinha, se a estratégia tem vantagem. Considerar obstáculos intermediários, liquidez, custos e probabilidade observada em amostra válida.
+
+Resultado em R:
+Registrar cada resultado como múltiplo do risco inicial (R). Uma perda equivalente ao risco inicial corresponde a -1R; um ganho equivalente ao dobro corresponde a +2R. Usar o risco inicial definido antes da operação como referência, sem alterar a métrica retrospectivamente para melhorar o histórico.
+
+Expectativa Matemática:
+Avaliar uma estratégia por uma amostra suficiente de operações e resultados líquidos. Fórmula conceitual: expectativa por operação = (taxa de ganhos × ganho médio) − (taxa de perdas × perda média), usando valores na mesma unidade, como R. Incluir operações zeradas quando relevantes e não confundir poucos resultados positivos com evidência de vantagem consistente.
+
+Custos de Execução:
+Incluir spread, comissão, slippage, funding, taxas de financiamento, conversão cambial e outros custos aplicáveis. Custos variam por ativo, corretora, tipo de ordem, horário e condições de mercado. Se não houver dados confiáveis, declarar que a expectativa calculada é bruta ou incompleta.
+
+Slippage e Liquidez:
+A execução pode ocorrer em preço diferente do solicitado, especialmente em movimentos rápidos, baixa liquidez ou ordens grandes. Stops não garantem execução exatamente no preço indicado. Considerar profundidade e liquidez disponíveis quando os dados existirem; não presumir execução perfeita em backtests.
+
+Risco de Gap e Eventos:
+Movimentos abruptos, notícias, interrupções e mudanças de sessão podem atravessar níveis de stop ou ampliar custos. Avaliar se o instrumento negocia continuamente ou tem intervalos de fechamento e se há eventos relevantes conhecidos. Não presumir que seja possível sair sempre no preço planejado.
+
+Exposição Combinada e Correlação:
+Posições em ativos diferentes podem compartilhar exposição ao mesmo fator de risco. BTC, ETH e SOL, por exemplo, podem se mover de forma correlacionada em certos períodos; três posições não representam necessariamente três riscos independentes. Avaliar exposição agregada, direção, tamanho e cenários de perda conjunta. A correlação varia no tempo e não deve ser tratada como constante.
+
+Limite de Perda e Pausa:
+Limites de perda por operação, por dia ou por período devem ser definidos pelo usuário e aplicados antes de qualquer execução. Ao atingir um limite, interromper novas entradas e reportar o motivo. Não criar limites financeiros por conta própria nem aumentar o risco para recuperar perdas.
+
+Sequência de Perdas e Drawdown:
+Sequências negativas fazem parte da distribuição de resultados e podem ocorrer mesmo em estratégias com expectativa positiva. Monitorar drawdown, quantidade de perdas consecutivas e concentração de perdas por ativo, horário ou condição de mercado. Não aumentar automaticamente o tamanho da posição após perdas.
+
+Gestão da Posição:
+Qualquer realização parcial, ajuste de stop ou mudança de alvo deve seguir regras previamente documentadas e ser registrada. Mover stop para breakeven não torna a operação sem risco: custos, slippage e reversões ainda podem gerar resultado negativo. Não alterar a gestão apenas por desconforto emocional ou para evitar registrar uma perda.
+
+Backtest e Viés:
+Usar dados cronológicos e informações disponíveis no momento de cada decisão. Incluir custos, regras de execução e possíveis limitações dos dados. Evitar look-ahead bias, seleção de exemplos favoráveis, survivorship bias e ajuste excessivo de parâmetros. Separar dados de desenvolvimento, validação e teste fora da amostra.
+
+Amostra e Robustez:
+Registrar quantidade de operações, período, ativos, timeframes, condições de mercado, taxa de ganhos, ganho médio, perda média, expectativa líquida, drawdown e custos. Resultados de uma amostra pequena são preliminares. Comparar desempenho em diferentes períodos e condições antes de concluir que existe vantagem.
+
+Risco — Procedimento dos Agentes:
+1. Descrever entrada hipotética, stop técnico e alvo estrutural antes de calcular o risco.
+2. Identificar especificações do instrumento e custos disponíveis.
+3. Calcular risco monetário e tamanho de posição apenas com dados suficientes e limites autorizados.
+4. Avaliar relação risco/retorno líquida e obstáculos até o alvo.
+5. Verificar exposição simultânea e correlação potencial com outras posições.
+6. Conferir limites de perda definidos pelo usuário e condições que exigem pausa.
+7. Em simulações, registrar resultado em R e custos com premissas explícitas.
+8. Declarar DADOS INSUFICIENTES quando não for possível calcular com segurança.
+
+Risco — Autorização e Segurança:
+Análise, cálculo, backtest e simulação não autorizam envio de ordens. Os agentes não podem definir ou alterar por conta própria capital, alavancagem, risco máximo, limites de perda ou permissões de execução. Qualquer operação real depende de autorização explícita e separada do usuário.
+
 # BLOCO 14 — OPERACIONAL COMPLETO PEDRO PEIXE GRANDE
 # ============================================================
 
