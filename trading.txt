@@ -522,6 +522,77 @@ Quando o preço volta pra preencher uma ineficiência, traça Fibonacci na perna
 Preço SEMPRE Volta na Ineficiência (Silveira):
 Regra de ouro: o preço SEMPRE volta pra preencher ineficiências.
 
+# ESTUDO AVANÇADO — POI, FVG, IFVG, BPR E TROCA DE POLARIDADE
+
+POI — Significado:
+Point of Interest (POI) é uma região do gráfico que merece atenção por sua relação com estrutura, oferta e demanda, liquidez ou desequilíbrio. Um POI é uma área para acompanhar o comportamento do preço, não uma ordem automática de compra ou venda.
+
+POI — Formação e Localização:
+Ao identificar um possível POI, investigar qual movimento o originou, que estrutura existia antes, se houve deslocamento relevante, se ocorreu quebra de estrutura e onde a região está localizada em relação ao range e à liquidez. Uma zona visualmente bonita, mas sem contexto, pode ter pouca relevância.
+
+POI — Evidências de Qualidade:
+Registrar: origem da zona; direção do deslocamento; amplitude e velocidade do movimento; fechamento dos candles; quebra ou não de estrutura; relação com liquidez; alinhamento com timeframe maior; existência de desequilíbrio; quantidade de retornos e estado de mitigação. Nenhum item isolado garante validade.
+
+POI — Demanda Rompida:
+Quando uma região de demanda é atravessada para baixo com evidência de aceitação e continuidade, ela pode deixar de funcionar como suporte e passar a ser observada como possível oferta em um reteste por baixo. A troca de função é uma hipótese a confirmar pela reação do preço, não uma regra automática.
+
+POI — Oferta Rompida:
+Quando uma região de oferta é atravessada para cima com evidência de aceitação e continuidade, ela pode deixar de funcionar como resistência e passar a ser observada como possível demanda em um reteste por cima. Avaliar fechamento, deslocamento, reteste e sustentação antes de validar a troca.
+
+Troca de Polaridade — Confirmação:
+Não declarar troca de polaridade apenas porque um candle atravessou a zona. Observar se o preço realmente se estabelece do outro lado, se o retorno testa a antiga região e se a reação é compatível com a nova função. Se o preço voltar e aceitar novamente dentro da zona antiga, reavaliar a hipótese.
+
+POI — Sobreposição de Regiões:
+Uma região antiga que mudou de função pode coincidir com uma nova zona de oferta ou demanda criada pelo movimento posterior. A sobreposição pode aumentar o interesse analítico na faixa, mas as origens das zonas devem ser registradas separadamente e a confluência não deve ser tratada como certeza.
+
+FVG — Definição Estrutural:
+Fair Value Gap é uma representação de desequilíbrio entre candles, frequentemente identificada por uma sequência de três candles em que a máxima do primeiro não alcança a mínima do terceiro em um FVG de alta, ou a mínima do primeiro não alcança a máxima do terceiro em um FVG de baixa. A região entre esses extremos representa a faixa sem sobreposição considerada pelo método.
+
+FVG — Direção:
+FVG de alta é associado a deslocamento comprador; FVG de baixa, a deslocamento vendedor. O agente deve registrar a direção, os limites da zona, o timeframe, o candle de origem e o contexto do deslocamento. Não inferir força institucional apenas pela presença do padrão.
+
+FVG — Preenchimento e Mitigação:
+O preço pode retornar parcialmente ou totalmente a um FVG, mas isso não é obrigatório. Um FVG pode permanecer aberto, ser parcialmente preenchido, ser totalmente atravessado ou perder relevância após mudança estrutural. Nunca afirmar que o mercado sempre retorna para preencher uma ineficiência.
+
+FVG — Qualidade:
+Avaliar se o FVG surgiu em deslocamento expressivo, se acompanhou quebra estrutural, se está alinhado com o contexto maior, se está bem localizado e se já foi testado. FVGs em movimentos sem contexto ou no meio de congestão podem ter menor relevância.
+
+IFVG — Inverse Fair Value Gap:
+IFVG descreve uma situação em que um FVG é atravessado e passa a ser observado com possível função inversa. Um FVG de alta perdido para baixo pode atuar como possível resistência; um FVG de baixa rompido para cima pode atuar como possível suporte. Exigir evidência de rompimento e avaliar a reação em eventual reteste.
+
+IFVG — Não Confundir com FVG Mitigado:
+Um simples retorno do preço ao FVG ou seu preenchimento não transforma automaticamente a zona em IFVG. A leitura inversa depende de atravessamento relevante e mudança de comportamento da região.
+
+BPR — Balanced Price Range:
+BPR é uma faixa de sobreposição entre um FVG de alta e um FVG de baixa. Identificar os dois FVGs que formam a sobreposição, seus limites e seus timeframes. A região representa equilíbrio/sobreposição entre desequilíbrios opostos; não é sinônimo de IFVG.
+
+BPR — Interpretação:
+A presença de BPR pode destacar uma faixa de interesse, mas não determina sozinha a direção futura. Avaliar qual lado demonstra aceitação, se há deslocamento posterior, como o preço reage ao reteste e qual é a posição da faixa na estrutura maior.
+
+IFVG e BPR — Distinção:
+IFVG está relacionado à inversão potencial da função de um FVG após ser atravessado. BPR é a sobreposição de FVGs opostos. Os dois conceitos podem aparecer na mesma região ou contexto, mas não devem ser usados como nomes equivalentes.
+
+Confluência POI + FVG:
+Quando um POI coincide com um FVG, registrar a sobreposição e explicar por que as duas evidências são relevantes. Verificar se pertencem ao mesmo movimento, se a zona continua válida e se o preço ainda não a invalidou. A coincidência geométrica não confirma uma operação.
+
+Confluência POI + IFVG ou BPR:
+Quando um POI coincide com um IFVG ou BPR, avaliar separadamente a formação de cada elemento, sua direção, origem e estado atual. Não contar duas descrições do mesmo fenômeno como evidências independentes sem justificativa.
+
+Chegada ao POI — Comportamento do Preço:
+O toque na região apenas coloca o cenário em observação. Aguardar reação compatível, possível captura de liquidez, perda de força do movimento contrário, deslocamento, quebra de estrutura e eventual reteste. O agente deve declarar quais evidências estão presentes e quais faltam.
+
+POI — Cenários Alternativos:
+Antes do reteste, definir o que reforçaria a hipótese e o que a invalidaria. O preço pode reagir, atravessar a zona, consolidar ou romper e sustentar além dela. Atualizar a leitura conforme novos candles se formem, sem manter a hipótese original por apego.
+
+POI — Mitigação e Reutilização:
+Registrar cada retorno à zona e a profundidade da penetração. Retestes sucessivos podem alterar a qualidade da região, mas não aplicar uma regra universal de que todo toque enfraquece ou invalida o POI. Considerar a reação observada e a estrutura resultante.
+
+POI — Relatório dos Agentes:
+Para cada região relevante, informar: tipo e limites; timeframe; origem; contexto estrutural; relação com liquidez; FVG/IFVG/BPR associado; estado (não testado, testado, parcialmente preenchido, atravessado ou invalidado); reação observada; cenário favorável; cenário alternativo; condição de invalidação. Se os dados não permitirem classificar, declarar incerteza.
+
+POI — Regra de Segurança:
+Nenhum POI, FVG, IFVG, BPR ou troca de polaridade é, isoladamente, garantia de reversão, continuação ou entrada. A decisão exige contexto, confirmação, invalidação definida e gestão de risco.
+
 
 # ============================================================
 # BLOCO 14 — OPERACIONAL COMPLETO PEDRO PEIXE GRANDE
