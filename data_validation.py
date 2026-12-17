@@ -199,6 +199,15 @@ def validate_candles(df, timeframe, now=None):
         if has_timestamp_column
         else pd.DatetimeIndex(result.index)
     )
+    latest_age = current_time - clean_timestamps[-1]
+    maximum_age = pd.Timedelta(milliseconds=interval_ms * 3)
+
+    if latest_age > maximum_age:
+        raise ValueError(
+            f"Qualidade dos dados reprovada: último candle fechado de {timeframe} "
+            f"está desatualizado há {latest_age}."
+        )
+
     deltas = clean_timestamps.to_series().diff().dropna()
     gaps = deltas[deltas > pd.Timedelta(milliseconds=interval_ms)]
     missing_candles = int(
@@ -228,6 +237,7 @@ def validate_candles(df, timeframe, now=None):
         "gap_count": len(gaps),
         "missing_candles_estimate": missing_candles,
         "last_closed_candle": str(clean_timestamps[-1]),
+        "latest_age_seconds": int(latest_age.total_seconds()),
         "warnings": warnings,
     }
 
