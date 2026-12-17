@@ -869,6 +869,73 @@ Risco — Procedimento dos Agentes:
 Risco — Autorização e Segurança:
 Análise, cálculo, backtest e simulação não autorizam envio de ordens. Os agentes não podem definir ou alterar por conta própria capital, alavancagem, risco máximo, limites de perda ou permissões de execução. Qualquer operação real depende de autorização explícita e separada do usuário.
 
+# ESTUDO AVANÇADO — VOLUME PROFILE E LEITURA DE VOLUME
+
+Volume — Princípio:
+Volume representa atividade negociada durante um período ou em determinados níveis de preço, conforme a fonte de dados e o tipo de mercado. Volume isolado não revela a identidade nem a intenção de compradores e vendedores. Interpretar sempre junto do preço, da estrutura, do contexto e das limitações da fonte.
+
+Volume por Candle:
+Comparar o volume de cada candle com uma referência adequada do mesmo ativo e timeframe. Observar se a atividade aumenta ou diminui durante impulsos, correções, rompimentos, retestes e reações em regiões importantes. Não usar um limite universal de volume para todos os ativos e horários.
+
+Volume Profile — Definição:
+Volume Profile organiza o volume negociado por faixa de preço dentro de um intervalo selecionado. Diferentemente de um histograma de volume convencional, que apresenta atividade ao longo do tempo, o perfil mostra em quais preços houve maior ou menor negociação no intervalo analisado. A leitura depende do período, da sessão, da granularidade e da qualidade dos dados usados.
+
+Volume Profile — POC:
+Point of Control (POC) é o nível de preço com maior volume negociado no intervalo do perfil. É uma referência de maior concentração de atividade naquele recorte, não um suporte ou resistência garantido. Registrar se o POC é de sessão, diário, semanal ou de um range personalizado.
+
+Volume Profile — Value Area:
+Value Area é a faixa que reúne a porcentagem definida do volume negociado no perfil. Muitos provedores usam aproximadamente 70%, mas esse parâmetro pode variar e deve ser informado. VAH (Value Area High) é o limite superior da área de valor; VAL (Value Area Low) é o limite inferior. Não presumir que todos os gráficos usam o mesmo cálculo ou percentual.
+
+Volume Profile — HVN:
+High Volume Node (HVN) é uma região com concentração relativamente elevada de volume. Pode representar uma área de aceitação ou equilíbrio no intervalo observado, onde o preço pode desacelerar, negociar por mais tempo ou reagir. Não assumir que todo HVN atuará como suporte ou resistência.
+
+Volume Profile — LVN:
+Low Volume Node (LVN) é uma região com concentração relativamente baixa de volume em comparação com áreas próximas. Pode representar uma zona de passagem mais rápida ou menor aceitação histórica. O preço pode atravessá-la rapidamente, mas isso não é obrigatório e não constitui previsão de movimento.
+
+Volume Profile — Contexto do Perfil:
+Interpretar POC, VAH, VAL, HVNs e LVNs em relação à estrutura do período selecionado. Um perfil de sessão pode contar uma história diferente de um perfil semanal ou de um range maior. O agente deve registrar o intervalo, o timeframe, a sessão e os parâmetros usados; não misturar referências de perfis diferentes sem explicar a diferença.
+
+Volume Profile — POC em Desenvolvimento:
+O POC pode mudar enquanto novas negociações entram no perfil. Distinguir POC em desenvolvimento de POC finalizado de uma sessão ou período encerrado. Em análises históricas, usar apenas o perfil que estaria disponível naquele momento, evitando antecipar o POC final.
+
+Volume Profile — Aceitação e Rejeição:
+Permanência, negociação repetida e volume concentrado em uma faixa podem sugerir aceitação relativa naquele intervalo. Reação rápida, rejeição e pouco tempo negociado podem sugerir menor aceitação. Nenhuma dessas leituras é definitiva; confirmar pelo comportamento posterior e pela estrutura.
+
+Volume Profile — Rompimento da Value Area:
+Quando o preço sai acima da VAH ou abaixo da VAL, avaliar se consegue permanecer fora da área, desenvolver volume e sustentar o movimento. Retorno rápido para dentro pode indicar falha de aceitação, mas não confirma sozinho reversão. Observar fechamento, continuidade, reteste e contexto de liquidez.
+
+Volume Profile — Migração do POC:
+Acompanhar deslocamentos do POC entre períodos pode ajudar a descrever mudança da região de maior atividade negociada. A migração deve ser interpretada com a direção do preço, o contexto e a duração da observação. Não concluir automaticamente que o mercado está acumulando, distribuindo ou que seguirá na direção do POC.
+
+Volume Profile — Sessão e Range:
+Perfis podem ser construídos por sessão, dia, semana ou intervalo personalizado. Escolher o recorte de acordo com a pergunta da análise. Não comparar diretamente perfis com durações, sessões ou volumes de referência incompatíveis sem normalização e ressalvas.
+
+Volume — Esforço e Resultado:
+Comparar atividade negociada com o deslocamento efetivo do preço. Volume elevado com pouco progresso pode ser compatível com absorção, equilíbrio ou oposição; volume elevado acompanhado de deslocamento amplo pode indicar iniciativa e participação. A interpretação depende da localização e da reação seguinte. Volume não prova, sozinho, absorção institucional.
+
+Volume — Dados de Cripto e Forex:
+Em mercados descentralizados ou fragmentados, o volume exibido pode representar apenas a atividade da corretora, exchange ou fonte consultada. Em Forex spot, muitas plataformas exibem tick volume, que mede atualizações de preço e não necessariamente o volume total negociado no mercado global. Identificar o tipo de volume antes de tirar conclusões.
+
+Volume — Dados de Futuros e Outros Mercados:
+Em mercados centralizados, o volume negociado pode oferecer uma referência mais direta para o instrumento e a bolsa consultados, mas ainda depende do contrato, vencimento, sessão e feed. Não misturar volume de contratos diferentes sem ajuste e identificação.
+
+Volume Profile — Confluência com Estrutura e POIs:
+POC, VAH, VAL, HVN e LVN podem coincidir com suportes, resistências, liquidez, Order Blocks, FVGs ou outras regiões de interesse. A sobreposição aumenta a relevância para observação, mas não deve ser contada como evidências independentes automaticamente nem garante reação. Verificar origem, período, contexto e comportamento do preço na região.
+
+Volume Profile — Procedimento dos Agentes:
+1. Identificar a fonte dos dados, o tipo de volume e possíveis limitações.
+2. Definir e registrar o intervalo do perfil: sessão, dia, semana ou range personalizado.
+3. Identificar POC, VAH, VAL, HVNs e LVNs quando os dados permitirem.
+4. Distinguir níveis fixos de períodos encerrados de níveis em desenvolvimento.
+5. Localizar o preço em relação à área de valor e à estrutura maior.
+6. Observar aceitação, rejeição, deslocamento, reteste e continuidade.
+7. Comparar volume e resultado do preço, sem atribuir intenção não observável.
+8. Relacionar os níveis a liquidez e POIs sem transformar confluência em gatilho automático.
+9. Declarar dados insuficientes quando o perfil ou a fonte não forem confiáveis.
+
+Volume Profile — Relatório e Segurança:
+Informar fonte, tipo de volume, período do perfil, parâmetros relevantes, níveis identificados, localização do preço, reação observada, limitações e cenários alternativos. Não inventar POC, VAH, VAL ou nós de volume quando os dados não estiverem disponíveis. Volume Profile é ferramenta de contexto; não autoriza entrada nem substitui confirmação, invalidação e gestão de risco.
+
 # BLOCO 14 — OPERACIONAL COMPLETO PEDRO PEIXE GRANDE
 # ============================================================
 
