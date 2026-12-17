@@ -192,26 +192,103 @@ Em cripto, os horários de maior volume são abertura de Londres e abertura de N
 # BLOCO 8 — TEORIA DAS ONDAS DE ELLIOTT
 # ============================================================
 
-Teoria das Ondas de Elliott:
-Mercado se move em ciclos repetitivos chamados ondas. Cada ciclo tem 5 ondas de impulso e 3 ondas corretivas. Padrão 5-3.
+OBJETIVO E USO DA TEORIA
 
-Fractal (Elliott):
-A mesma estrutura de onda se repete em TODOS os timeframes. O padrão é fractal.
+Teoria das Ondas de Elliott:
+A teoria descreve padrões recorrentes de comportamento do mercado. Em sua forma básica, um movimento a favor da tendência pode se desenvolver em cinco ondas (1, 2, 3, 4 e 5), seguido por uma correção em três ondas (A, B e C). A estrutura é um modelo de interpretação, não uma previsão garantida nem um sinal de entrada isolado.
+
+Princípio Fractal e Graus de Onda:
+Estruturas de Elliott podem aparecer em diferentes escalas. Uma onda de um grau maior pode conter subdivisões em graus menores. O agente deve manter consistência entre grau, timeframe e contagem; não deve confundir uma correção no timeframe menor com uma reversão confirmada no timeframe maior.
+
+Contagem como Hipótese:
+Uma contagem de ondas é uma hipótese que precisa respeitar as regras do padrão e permanecer compatível com o preço observado. O agente deve indicar o grau analisado, apresentar a contagem preferencial, considerar contagens alternativas plausíveis e definir os níveis que invalidariam cada hipótese. Se os dados não permitirem uma contagem confiável, deve declarar a incerteza em vez de forçar uma classificação.
+
+ESTRUTURA IMPULSIVA — ONDAS 1 A 5
 
 Ondas de Impulso:
-As 5 ondas que movem o preço na direção da tendência principal. Ondas 1, 3 e 5 são impulsivas. Onda 3 costuma ser a maior e mais forte.
+Um impulso padrão possui cinco ondas: 1, 2, 3, 4 e 5. As ondas 1, 3 e 5 avançam na direção do movimento de grau maior; as ondas 2 e 4 são correções intermediárias. Em uma tendência de alta, o impulso progride para cima; em uma tendência de baixa, a lógica é invertida.
 
-Ondas Corretivas:
-As 3 ondas (A, B, C) que corrigem o movimento anterior. Marcam pausa antes do próximo impulso.
+Onda 1:
+Primeiro movimento na nova direção. Pode surgir quando a tendência anterior ainda domina a percepção do mercado. A identificação costuma ser incerta em tempo real e deve ser tratada como hipótese até que a estrutura se desenvolva.
 
-Triângulo Diagonal (Elliott):
-Padrão de onda em forma de cunha. Leading Diagonal e Ending Diagonal.
+Onda 2:
+Corrige parte da onda 1. Em um impulso padrão, não pode ultrapassar o início da onda 1. Pode assumir diferentes formas corretivas, inclusive zigue-zague, plana ou combinação.
 
-Como Usar Elliott:
-Serve pra identificar em que ponto do ciclo o mercado está. Se tá na onda 3, tendência forte. Se tá na onda 5, atenção.
+Onda 3:
+Retoma a direção do impulso. Frequentemente apresenta deslocamento e força relevantes, mas não é obrigatório que seja a maior em todos os casos. Regra: a onda 3 nunca pode ser a menor entre as ondas 1, 3 e 5.
+
+Onda 4:
+Segunda correção intermediária do impulso. Em um impulso padrão, não deve sobrepor a região de preço da onda 1. Essa regra possui exceção em formações diagonais. A onda 4 frequentemente difere em forma ou complexidade da onda 2, conforme o princípio da alternância.
+
+Onda 5:
+Última onda do impulso. Avança na direção da tendência, mas pode apresentar menor força ou divergência em relação à onda 3. A existência de uma onda 5 não significa, por si só, que uma reversão ocorrerá imediatamente.
+
+Regras Obrigatórias do Impulso Padrão:
+1. A onda 2 não pode ultrapassar o início da onda 1.
+2. A onda 3 não pode ser a menor entre as ondas 1, 3 e 5.
+3. A onda 4 não deve entrar no território de preço da onda 1 em um impulso padrão.
+4. Se uma dessas regras for violada, a contagem como impulso padrão deve ser revista. Antes de descartar toda a leitura, o agente pode verificar se a estrutura corresponde a uma diagonal, que possui regras próprias.
+
+Princípio da Alternância:
+Quando a onda 2 é uma correção simples, a onda 4 tende a ser mais complexa, ou vice-versa. É uma diretriz de probabilidade, não uma regra obrigatória. Não deve ser usada isoladamente para confirmar uma contagem.
+
+Onda 5 Truncada:
+Pode ocorrer quando a onda 5 não consegue ultrapassar o extremo da onda 3. É uma possibilidade de falha do impulso, não uma confirmação automática de reversão. O agente deve verificar a estrutura completa e o comportamento posterior do preço.
+
+ESTRUTURAS CORRETIVAS
+
+Correção A-B-C:
+Correções frequentemente se organizam em três ondas identificadas como A, B e C. A aparência externa de três pernadas não basta para confirmar uma correção Elliott; é necessário avaliar a subdivisão interna, o contexto e as regras do padrão.
+
+Zigue-zague (5-3-5):
+Correção formada por onda A com cinco subdivisões, onda B com três e onda C com cinco. Costuma apresentar deslocamento corretivo mais inclinado. A onda B não deve ultrapassar o início da onda A em um zigue-zague padrão.
+
+Plana Regular (3-3-5):
+Correção formada por A em três movimentos, B em três e C em cinco. Na plana regular, a onda B retorna aproximadamente à origem da onda A e a onda C alcança ou ultrapassa o extremo de A, conforme a classificação e a estrutura observada.
+
+Plana Expandida ou Irregular (3-3-5):
+A onda B ultrapassa a origem da onda A e a onda C normalmente ultrapassa o extremo da onda A na direção oposta. É importante não classificar qualquer rompimento de topo ou fundo como plana irregular; a subdivisão e a sequência completa precisam ser compatíveis.
+
+Plana Corrida (Running Flat):
+Variação menos comum em que a onda B ultrapassa a origem de A, mas a onda C não alcança o extremo de A. Deve ser tratada com cautela e só considerada quando a estrutura interna sustentar essa interpretação.
+
+Triângulos (A-B-C-D-E):
+Padrões corretivos geralmente compostos por cinco segmentos, cada um subdividido em três movimentos. Podem ser contraídos ou expandidos e apresentar variações de geometria. Aparecem com frequência antes do último movimento de uma sequência ou como parte de uma onda de ligação. A forma triangular, sozinha, não confirma uma contagem Elliott.
+
+Combinações Corretivas:
+Correções podem combinar mais de um padrão simples. Uma combinação dupla é representada por W-X-Y; uma combinação tripla, por W-X-Y-X-Z. W, Y e Z são padrões corretivos conectados por ondas X. As combinações tendem a prolongar ou lateralizar a correção. O agente deve identificar os componentes sem presumir que toda lateralização seja uma combinação Elliott.
+
+DIAGONAIS
+
+Diagonais (Leading e Ending Diagonal):
+São estruturas em formato de cunha que possuem regras próprias e podem apresentar sobreposição entre ondas. A diagonal inicial (Leading Diagonal) pode aparecer no início de um movimento impulsivo ou em posições corretivas permitidas pela metodologia. A diagonal final (Ending Diagonal) costuma aparecer em uma onda 5 ou em uma onda C. A subdivisão interna deve ser verificada conforme o tipo de diagonal e a convenção de Elliott adotada; não se deve aplicar automaticamente as regras de um impulso padrão.
+
+Diagonal Final:
+Pode indicar que o movimento está amadurecendo ou perdendo força, especialmente quando há convergência das linhas e subdivisões compatíveis. Não garante reversão. O agente deve aguardar evidências adicionais de mudança de comportamento, como reação, rompimento estrutural e confirmação no contexto analisado.
+
+Como Usar Elliott na Leitura de Mercado:
+1. Identificar a estrutura e a tendência de grau maior antes de contar ondas menores.
+2. Definir o grau e o timeframe da contagem.
+3. Marcar os pivôs relevantes e propor uma contagem coerente.
+4. Verificar as regras obrigatórias do padrão escolhido.
+5. Distinguir impulso, correção, diagonal e combinação.
+6. Comparar a força e a profundidade das pernadas, sem usar apenas a quantidade de movimentos.
+7. Registrar contagens alternativas e níveis de invalidação.
+8. Atualizar ou abandonar a contagem quando o preço contrariar suas regras.
+
+Pernadas, Impulsos e Correções:
+Pernada descreve um segmento de movimento entre pontos relevantes do gráfico; o termo, sozinho, não define uma onda Elliott. O agente deve avaliar direção, amplitude, velocidade, sobreposição, profundidade das correções e relação com a estrutura maior. Uma sequência de três ou cinco pernadas visuais não confirma automaticamente uma onda corretiva ou impulsiva.
+
+Elliott e Alinhamento entre Timeframes:
+Uma correção em 5m ou 15m pode ser apenas parte de um impulso em 1H, 4H ou 1D. O agente deve relacionar as contagens entre graus sem exigir que todos os timeframes estejam na mesma fase. Divergências entre escalas devem ser descritas como informação contextual, não tratadas automaticamente como conflito decisivo.
+
+Elliott e Liquidez:
+Topos e fundos relevantes de uma contagem podem coincidir com regiões de liquidez, mas Elliott não determina sozinho onde estão as ordens ou se haverá captura. O agente deve analisar separadamente a estrutura das ondas, os níveis de liquidez e a reação do preço quando esses níveis são alcançados.
+
+Limites e Cuidados:
+Elliott admite mais de uma contagem plausível, especialmente enquanto uma estrutura está em formação. O agente não deve afirmar que o mercado está definitivamente em uma onda apenas por semelhança visual, nem projetar alvos ou entradas sem evidências adicionais. A contagem deve ser combinada com contexto, estrutura, liquidez, comportamento do preço, confirmação e gestão de risco.
 
 
-# ============================================================
 # BLOCO 9 — SMART MONEY CONCEPTS (SMC)
 # ============================================================
 
