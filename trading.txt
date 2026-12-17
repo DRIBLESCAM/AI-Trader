@@ -631,6 +631,65 @@ OTE — Regra de Segurança:
 OTE é uma técnica de refinamento e gatilho dentro de um contexto previamente analisado. Não substitui leitura macro, liquidez, estrutura, qualidade do POI, confirmação, invalidação ou gestão de risco. Não prometer precisão, taxa de acerto ou resultado com base em um exemplo isolado.
 
 
+
+# ESTUDO AVANÇADO — BOS, CHoCH E CONFIRMAÇÃO ESTRUTURAL
+
+Estrutura de Mercado — Princípio:
+A estrutura é formada pela sequência de topos e fundos relevantes e pela relação entre eles. Antes de classificar uma quebra, identificar o timeframe, o grau da estrutura e quais swings são realmente relevantes. Uma quebra de microestrutura não deve ser apresentada automaticamente como mudança da tendência principal.
+
+Swing Estrutural e Microestrutura:
+Distinguir swings externos (relevantes para a estrutura do timeframe) de oscilações internas. Um rompimento de topo ou fundo interno pode indicar mudança de fluxo de curto prazo, mas não necessariamente altera a estrutura externa. Registrar qual topo/fundo foi rompido e por que ele foi considerado relevante.
+
+BOS — Break of Structure:
+BOS descreve a quebra de um swing estrutural na direção do movimento predominante ou da estrutura que está sendo analisada. Em contexto de alta, pode ser a superação de um topo relevante; em contexto de baixa, a perda de um fundo relevante. BOS pode apoiar uma leitura de continuidade, mas não garante que a tendência continuará. Avaliar localização, força, aceitação e contexto.
+
+CHoCH — Change of Character:
+CHoCH descreve uma quebra relevante contra a sequência estrutural anterior, sugerindo possível mudança de comportamento. Em uma estrutura de alta, a perda de um fundo protegido pode sinalizar enfraquecimento ou possível transição; em uma estrutura de baixa, a superação de um topo protegido pode sinalizar o mesmo no sentido oposto. CHoCH é alerta de possível mudança, não confirmação automática de reversão nem ordem de entrada.
+
+BOS e CHoCH — Convenção e Contexto:
+Os termos BOS e CHoCH não são usados de maneira idêntica por todos os métodos. Alguns materiais classificam a primeira quebra contra a tendência como CHoCH e a quebra seguinte a favor da nova direção como BOS; outros usam critérios diferentes para swings internos e externos. O agente deve declarar a convenção adotada e aplicá-la consistentemente, sem misturar definições de fontes distintas.
+
+Topo e Fundo Protegidos:
+Identificar qual swing sustenta a estrutura atual. Em tendência de alta, o fundo que antecedeu a quebra responsável por renovar um topo pode ser tratado como fundo protegido; em tendência de baixa, o topo que antecedeu a renovação de um fundo pode ser tratado como topo protegido. A perda do nível protegido merece mais peso que a quebra de uma oscilação interna, mas ainda precisa ser interpretada no contexto e no timeframe correspondente.
+
+Rompimento — Fechamento e Pavio:
+Registrar separadamente a máxima/mínima atingida, o fechamento do candle e a aceitação posterior. Um pavio além do swing pode representar apenas uma violação ou captura de liquidez; não deve ser confundido automaticamente com rompimento sustentado. O fechamento do corpo além do nível é uma evidência útil em métodos que exigem fechamento, mas não é regra universal para todos os modelos. O agente deve indicar qual critério está usando e observar continuidade ou retorno para dentro da estrutura.
+
+Deslocamento e Qualidade da Quebra:
+Após a quebra, avaliar amplitude do candle ou sequência, velocidade, corpo em relação aos pavios, continuidade, desequilíbrio deixado e progresso obtido em relação ao esforço. Uma quebra pequena, lenta ou imediatamente revertida pode ter menor qualidade. Não inferir participação institucional apenas pelo tamanho de um candle ou pela presença de FVG.
+
+Alinhamento Macro e Micro:
+O timeframe maior fornece contexto, zonas relevantes, direção predominante e níveis cuja quebra teria significado estrutural. O timeframe menor ajuda a observar a reação no POI e o possível gatilho. Uma quebra de alta no micro, dentro de uma correção de baixa do macro, pode ser apenas um repique; uma quebra de baixa no micro, durante uma tendência maior de alta, pode ser apenas correção. Registrar explicitamente se o sinal é interno ou externo e se está alinhado, contrário ou neutro em relação ao contexto maior.
+
+Alinhamento Não É Obrigação de Uma Única Direção:
+A preferência por operar a favor do contexto maior pode reduzir operações contra a tendência, mas não deve ser convertida em regra cega de que todo timeframe precisa apresentar a mesma direção. Se houver conflito, o agente deve reduzir a confiança, explicar a hierarquia dos sinais e aguardar confirmação ou descartar o cenário. Não forçar alinhamento inexistente.
+
+Sequência de Confirmação após o POI:
+1. Contextualizar a região no timeframe maior e identificar o cenário principal e sua invalidação.
+2. Aguardar o preço alcançar ou interagir com a região; o toque isolado não é entrada.
+3. Observar a liquidez próxima e distinguir captura de rompimento com aceitação.
+4. No timeframe de gatilho, identificar a quebra do swing relevante e classificar se é interna ou externa.
+5. Avaliar fechamento, deslocamento, continuidade e alinhamento com o contexto maior.
+6. Quando fizer sentido para o método, aguardar reteste da estrutura rompida ou da região de origem e observar se o preço sustenta a nova condição.
+7. Definir stop na invalidação técnica, alvo justificável e risco/retorno antes de considerar execução.
+8. Se a sequência não se completar, registrar o cenário como em observação, não confirmado ou invalidado.
+
+Reteste e Sustentação:
+O reteste pode oferecer evidência adicional, mas não é obrigatório em todos os movimentos nem garante sucesso. Avaliar se o preço retorna à região rompida, se fecha novamente do lado esperado, se demonstra rejeição ou aceitação e se mantém a sequência estrutural. Não chamar qualquer retorno de reteste válido sem especificar o nível testado e a reação observada.
+
+CHoCH sem Contexto:
+Um CHoCH no meio de um range, longe de POI relevante ou contra uma estrutura externa forte pode ser apenas oscilação interna. Dar maior relevância quando ocorre em região contextualizada, após interação com liquidez ou POI e acompanhado de deslocamento coerente. Mesmo nessas condições, manter cenários alternativos e invalidação.
+
+Falso Rompimento e Falha de Confirmação:
+Se o preço atravessa o swing, mas retorna e passa a aceitar novamente dentro da estrutura anterior, reavaliar a quebra. Registrar se houve apenas violação, captura, rompimento falho ou mudança estrutural não sustentada. Não manter a classificação de BOS/CHoCH confirmado quando o comportamento posterior a contradiz.
+
+Relatório Estrutural dos Agentes:
+Para cada evento, informar: timeframe e grau; swing rompido e sua relevância; sequência anterior de topos e fundos; classificação adotada (BOS, CHoCH, violação ou inconclusivo); critério de rompimento (pavio, fechamento e aceitação); força/deslocamento; relação com liquidez e POI; alinhamento com timeframes maiores; reteste e sustentação; cenário alternativo; nível de invalidação; e evidências ainda ausentes.
+
+Regra de Segurança — Estrutura:
+BOS não garante continuação. CHoCH não garante reversão. Pavio, fechamento, deslocamento e reteste são evidências que devem ser avaliadas em conjunto, conforme o método e o timeframe. Nenhum evento estrutural isolado autoriza entrada sem contexto, invalidação definida e gestão de risco.
+
+
 # BLOCO 14 — OPERACIONAL COMPLETO PEDRO PEIXE GRANDE
 # ============================================================
 
