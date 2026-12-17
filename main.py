@@ -397,7 +397,7 @@ for symbol in SYMBOLS:
                 )
 
         if symbol == "BTCUSDT":
-            print("\\nRELAÇÕES ESTRUTURAIS ENTRE TIMEFRAMES:")
+            print("\nRELAÇÕES ESTRUTURAIS ENTRE TIMEFRAMES:")
             if structural_relations:
                 for relation in structural_relations:
                     print(f"- {relation}")
