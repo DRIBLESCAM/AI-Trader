@@ -115,7 +115,9 @@ def validate_candles(df, timeframe, now=None):
 
     timestamp_values = pd.DatetimeIndex(timestamps)
     interval_ms = TIMEFRAME_MILLISECONDS[timeframe]
-    timestamp_ms = timestamp_values.asi8 // 1_000_000
+    # DatetimeIndex.asi8 uses the index's native resolution (s, ms, us or ns).
+    # Normalize explicitly to milliseconds before comparing with timeframe intervals.
+    timestamp_ms = timestamp_values.as_unit("ms").asi8
 
     misaligned = (timestamp_ms % interval_ms) != 0
     if misaligned.any():
