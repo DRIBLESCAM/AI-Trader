@@ -80,6 +80,33 @@ def get_historical_candles(symbol, interval):
 
         time.sleep(REQUEST_DELAY)
 
+    # A paginacao de 180 dias pode levar varios minutos.
+    # Atualiza a janela mais recente ao final para que os candles
+    # nao envelhecam enquanto os lotes historicos sao baixados.
+    refresh_end_time = datetime.now(timezone.utc)
+    refresh_end_ms = int(refresh_end_time.timestamp() * 1000)
+
+    latest_response = session.get_kline(
+        category="spot",
+        symbol=symbol,
+        interval=interval,
+        end=refresh_end_ms,
+        limit=LIMIT
+    )
+    latest_candles = latest_response["result"]["list"]
+
+    # Substitui os candles recentes antigos pelos valores atualizados,
+    # evitando duplicidades conflitantes no processo de validacao.
+    latest_timestamps = {
+        int(candle[0]) for candle in latest_candles
+    }
+    all_candles = [
+        candle for candle in all_candles
+        if int(candle[0]) not in latest_timestamps
+    ]
+    all_candles.extend(latest_candles)
+    end_ms = refresh_end_ms
+
     records = []
 
     for candle in all_candles:
