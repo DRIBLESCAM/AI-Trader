@@ -231,7 +231,17 @@ def main():
                     )
                     continue
 
+                print(
+                    f"Último candle recebido da Bybit ({symbol} {timeframe}): "
+                    f"{df.index.max()}"
+                )
+
                 df, quality = validate_candles(df, timeframe)
+
+                print(
+                    f"Último candle após validação ({symbol} {timeframe}): "
+                    f"{quality['last_closed_candle']}"
+                )
 
                 print(
                     f"Qualidade {symbol} {timeframe}: "
