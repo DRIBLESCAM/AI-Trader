@@ -27,7 +27,7 @@ TIMEFRAMES = {
 
 HISTORY_DAYS = 180
 LIMIT = 1000
-REQUEST_DELAY = 0.15
+REQUEST_DELAY = 0.3
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data" / "market_history"
@@ -192,6 +192,71 @@ def save_candles(symbol, timeframe, df):
 
 
 # ==========================================
+# ATUALIZAÇÃO FINAL DOS DADOS RECENTES
+# ==========================================
+
+def refresh_saved_market_data():
+    """Atualiza todos os arquivos após a coleta histórica completa."""
+    print("\n" + "=" * 60)
+    print("ATUALIZANDO CANDLES RECENTES DE TODOS OS ATIVOS")
+    print("=" * 60)
+
+    for symbol in SYMBOLS:
+        for timeframe, interval in TIMEFRAMES.items():
+            file_path = DATA_DIR / symbol / f"{timeframe}.csv"
+            if not file_path.exists():
+                raise FileNotFoundError(f"Arquivo necessário não encontrado: {file_path}")
+
+            print(f"Atualização final: {symbol} {timeframe}...")
+            existing = pd.read_csv(file_path, index_col="timestamp")
+            existing.index = pd.to_datetime(existing.index, utc=True, errors="coerce")
+
+            response = session.get_kline(
+                category="spot",
+                symbol=symbol,
+                interval=interval,
+                end=int(datetime.now(timezone.utc).timestamp() * 1000),
+                limit=LIMIT
+            )
+            records = [
+                {
+                    "timestamp": pd.to_datetime(int(c[0]), unit="ms", utc=True),
+                    "open": float(c[1]),
+                    "high": float(c[2]),
+                    "low": float(c[3]),
+                    "close": float(c[4]),
+                    "volume": float(c[5]),
+                    "turnover": float(c[6])
+                }
+                for c in response["result"]["list"]
+            ]
+            if not records:
+                raise ValueError(f"A Bybit não retornou candles recentes para {symbol} {timeframe}.")
+
+            latest = pd.DataFrame(records).set_index("timestamp")
+            combined, quality = validate_candles(
+                pd.concat([existing, latest]), timeframe
+            )
+            print(
+                f"Último candle final {symbol} {timeframe}: "
+                f"{quality['last_closed_candle']} | {quality['status']}"
+            )
+            save_candles(symbol, timeframe, combined)
+            time.sleep(REQUEST_DELAY)
+
+        one_minute_path = DATA_DIR / symbol / "1m.csv"
+        df_1m = pd.read_csv(one_minute_path, index_col="timestamp")
+        df_1m.index = pd.to_datetime(df_1m.index, utc=True)
+        df_2m = build_2m_candles(df_1m)
+        df_2m, quality = validate_candles(df_2m, "2m")
+        print(
+            f"Último candle final {symbol} 2m: "
+            f"{quality['last_closed_candle']} | {quality['status']}"
+        )
+        save_candles(symbol, "2m", df_2m)
+
+
+# ==========================================
 # EXECUÇÃO
 # ==========================================
 
@@ -290,6 +355,8 @@ def main():
                         "2m",
                         df_2m
                     )
+
+        refresh_saved_market_data()
 
         print("\n" + "=" * 60)
         print("COLETA DE HISTÓRICO CONCLUÍDA!")
